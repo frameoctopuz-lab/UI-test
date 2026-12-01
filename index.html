@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>scan_heart.exe</title>
+
+  <!-- Google Fonts: Prompt (Cute Thai UI) & JetBrains Mono (Hacker Terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================
+       Base & Typography Setup
+    ========================================= */
+    :root {
+      --bg-dark: #0d1117;
+      --neon-green: #00ff88;
+      --neon-warn: #ffbd2e;
+      --neon-err: #ff5f56;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* =========================================
+       Phase 1: Hacker Terminal & CRT Scanlines
+    ========================================= */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.22) 50%
+      );
+      background-size: 100% 4px;
+      opacity: 0.55;
+      transition: opacity 0.6s ease;
+    }
+
+    .terminal-glow {
+      color: var(--neon-green);
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.55);
+    }
+
+    .terminal-warn {
+      color: var(--neon-warn);
+      text-shadow: 0 0 8px rgba(255, 189, 46, 0.55);
+    }
+
+    .terminal-err {
+      color: var(--neon-err);
+      text-shadow: 0 0 8px rgba(255, 95, 86, 0.65);
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: var(--neon-green);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Playful Glitch Transition */
+    .glitch-active {
+      animation: glitch-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes glitch-shake {
+      0% { transform: translate(0, 0) skew(0deg); filter: hue-rotate(0deg); }
+      20% { transform: translate(-6px, 3px) skew(-4deg); filter: hue-rotate(90deg) contrast(1.4); }
+      40% { transform: translate(6px, -4px) skew(4deg); filter: hue-rotate(180deg) contrast(1.6); }
+      60% { transform: translate(-4px, -2px) skew(-2deg); filter: hue-rotate(270deg); }
+      80% { transform: translate(4px, 3px) skew(2deg); filter: hue-rotate(320deg); }
+      100% { transform: translate(0, 0) skew(0deg); filter: hue-rotate(0deg); }
+    }
+
+    /* =========================================
+       Phase 2 & 3: Cute Pastel Theme
+    ========================================= */
+    body.pastel-mode {
+      background: linear-gradient(135deg, #ffe4ec 0%, #ffedd5 50%, #ede9fe 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 45px -12px rgba(244, 114, 182, 0.25), 0 8px 20px -8px rgba(167, 139, 250, 0.18);
+    }
+
+    /* Cute Bouncing Character */
+    .bounce-cute {
+      animation: bounceCute 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceCute {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    /* Floating Background Sparkles/Hearts */
+    .bg-float-item {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(35deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Floating Reaction Toast when tapping No */
+    .reaction-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.35rem;
+      font-weight: 600;
+      animation: popFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popFloat {
+      0% {
+        transform: translate(-50%, 0) scale(0.6);
+        opacity: 0;
+      }
+      25% {
+        transform: translate(-50%, -18px) scale(1.15);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -58px) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    /* Ticket Perforation Cutouts */
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #fce7f3;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ticket-notch-left { left: -11px; }
+    .ticket-notch-right { right: -11px; }
+
+    /* Smooth Phase Visibility */
+    .phase-section {
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phase-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      position: absolute;
+    }
+    .phase-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Button Touch & Smooth Scaling */
+    .btn-touch {
+      touch-action: manipulation;
+    }
+
+    #btn-yes {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    #btn-no {
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="relative flex items-center justify-center w-full h-full overflow-hidden">
+
+  <!-- Subtle CRT Scanline Overlay (Active in Phase 1) -->
+  <div id="crt-overlay" class="crt-overlay"></div>
+
+  <!-- Floating Pastel Background Elements Container (Active in Phase 2 & 3) -->
+  <div id="pastel-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden opacity-0 transition-opacity duration-700 z-0"></div>
+
+  <!-- Confetti Canvas (Active in Phase 3) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- =========================================================
+       PHASE 1: HACKER TERMINAL SCREEN
+  ========================================================= -->
+  <section id="phase-1" class="phase-section phase-visible relative z-20 w-full max-w-md px-4">
+    <div id="terminal-window" class="w-full rounded-2xl overflow-hidden border border-emerald-500/30 bg-[#0d1117]/95 shadow-[0_0_40px_rgba(0,255,136,0.12)]">
+      <!-- Terminal Window Header -->
+      <div class="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-emerald-500/20">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+        </div>
+        <span class="font-mono-tech text-xs text-emerald-400/80 tracking-wider">scan_heart.exe</span>
+        <div class="w-10"></div>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="p-5 font-mono-tech text-xs sm:text-sm leading-relaxed min-h-[270px] flex flex-col justify-between">
+        <div id="terminal-output" class="space-y-2 break-words"></div>
+
+        <!-- Progress Bar Section -->
+        <div id="terminal-progress-wrap" class="mt-5 opacity-0 transition-opacity duration-300">
+          <div class="flex justify-between text-[11px] terminal-glow mb-1.5">
+            <span>LOADING CUTE_MODE.SYS</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-emerald-950/90 border border-emerald-500/40 overflow-hidden p-0.5">
+            <div id="progress-bar-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-pink-400 transition-all duration-100"></div>
+          </div>
+          <div id="ascii-bar" class="text-[10px] text-emerald-400/70 mt-1 tracking-tighter truncate">[--------------------]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PHASE 2: CUTE PASTEL INTERACTIVE CARD + RUNAWAY BUTTON
+  ========================================================= -->
+  <section id="phase-2" class="phase-section phase-hidden relative z-20 w-full max-w-sm px-5">
+    <div class="glass-card rounded-3xl p-6 sm:p-7 text-center relative">
+      <!-- Cute Animated SVG Character -->
+      <div class="flex justify-center mb-4">
+        <div class="bounce-cute w-24 h-24 rounded-full bg-gradient-to-tr from-pink-200 via-rose-100 to-amber-100 flex items-center justify-center shadow-inner border-2 border-white">
+          <svg viewBox="0 0 100 100" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cute Blob Cat / Heart Character -->
+            <path d="M22 32 L30 16 L42 26 C47 25 53 25 58 26 L70 16 L78 32 C84 40 86 52 84 64 C81 79 68 86 50 86 C32 86 19 79 16 64 C14 52 16 40 22 32 Z" fill="#FFF0F5" stroke="#F472B6" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Blushing Cheeks -->
+            <ellipse cx="31" cy="59" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8"/>
+            <ellipse cx="69" cy="59" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8"/>
+            <!-- Eyes -->
+            <circle cx="37" cy="50" r="4" fill="#4C1D95"/>
+            <circle cx="38.5" cy="48.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="63" cy="50" r="4" fill="#4C1D95"/>
+            <circle cx="64.5" cy="48.5" r="1.4" fill="#FFFFFF"/>
+            <!-- Cute Smile -->
+            <path d="M44 58 Q50 64 56 58" stroke="#4C1D95" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Floating Mini Heart -->
+            <path d="M78 20 C78 16 83 14 85 17 C87 14 92 16 92 20 C92 24 85 28 85 28 C85 28 78 24 78 20 Z" fill="#FB7185"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Status Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/90 text-pink-600 text-xs font-medium mb-3">
+        <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+        <span id="target-badge">Target: คนน่ารัก</span>
+      </div>
+
+      <!-- Question Title & Text -->
+      <h1 id="question-title" class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
+        ระบบประมวลผลเสร็จแล้ว!
+      </h1>
+      <p id="question-text" class="text-sm sm:text-base text-slate-600 mb-7 leading-relaxed">
+        อาทิตย์นี้ว่างไปหาของอร่อยกินกันไหม?
+      </p>
+
+      <!-- Action Buttons Container -->
+      <div id="buttons-container" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 min-h-[112px] sm:min-h-[64px]">
+        <!-- Primary YES Button -->
+        <button
+          id="btn-yes"
+          type="button"
+          class="btn-touch w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 text-white font-semibold text-base shadow-lg shadow-pink-300/60 active:scale-95 cursor-pointer z-20"
+        >
+          ไปสิ! 🍔
+        </button>
+
+        <!-- Runaway NO Button -->
+        <button
+          id="btn-no"
+          type="button"
+          class="btn-touch w-full sm:w-auto px-6 py-3 rounded-2xl bg-white/90 text-slate-500 font-medium text-sm border border-slate-200 shadow-sm active:scale-95 cursor-pointer z-30 whitespace-nowrap"
+        >
+          ไม่ไป
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PHASE 3: VICTORY CELEBRATION (CONFIRMED TICKET)
+  ========================================================= -->
+  <section id="phase-3" class="phase-section phase-hidden relative z-30 w-full max-w-sm px-5">
+    <div class="glass-card rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
+      <!-- Top Celebration Icon -->
+      <div class="text-5xl mb-3 bounce-cute">🎉💖</div>
+
+      <!-- Final Title & Subtitle -->
+      <h2 id="final-title" class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
+        เย้! ระบบบันทึกนัดเรียบร้อย ✅
+      </h2>
+      <p id="final-subtitle" class="text-sm text-slate-600 mb-6 leading-relaxed">
+        แคปหน้าจอนี้ส่งกลับมาในแชทไอจีเป็นหลักฐานได้เลย ห้ามเทนะ!
+      </p>
+
+      <!-- Cute Confirmed Appointment Ticket -->
+      <div class="relative bg-gradient-to-br from-pink-50 to-violet-50 border-2 border-dashed border-pink-300 rounded-2xl p-4 mb-6 text-left shadow-inner">
+        <div class="ticket-notch-left"></div>
+        <div class="ticket-notch-right"></div>
+
+        <div class="flex items-center justify-between border-b border-pink-200/80 pb-2.5 mb-2.5">
+          <span class="font-mono-tech text-xs font-bold text-pink-600 tracking-wider">TICKET #LOVE-2026</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">
+            CONFIRMED 💖
+          </span>
+        </div>
+
+        <div class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+          <div class="flex justify-between">
+            <span class="text-slate-400">VIP Guest:</span>
+            <span id="ticket-guest" class="font-semibold text-slate-800">คนน่ารัก</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Mission:</span>
+            <span class="font-medium text-pink-600">หาของอร่อยกินกัน 🍔</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Timestamp:</span>
+            <span id="ticket-time" class="font-mono-tech text-xs text-slate-500">Just now</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Replay Button -->
+      <button
+        id="btn-replay"
+        type="button"
+        class="btn-touch inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-pink-600 hover:bg-pink-50/80 transition-colors cursor-pointer"
+      >
+        <span>🔄</span>
+        <span>สแกนใหม่อีกรอบ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN SCRIPT
+  ========================================================= -->
+  <script>
+    /**
+     * =========================================================
+     *  CONFIG: แก้ไขข้อความและชื่อคนที่คุยด้วยตรงนี้ได้เลยครับ!
+     * =========================================================
+     */
+    const CONFIG = {
+      targetName: "น้องน้ำหวาน", // ชื่อคนที่คุยด้วย (จะไปโชว์ใน Terminal และตั๋ว)
+      questionTitle: "ระบบประมวลผลเสร็จแล้ว!",
+      questionText: "นอนไม่หลับอะสิ คิดถึงพี่อยู่ใช่ไหม ?",
+      yesText: "คิดถึงสิ !!",
+      noTexts: [
+        "ไม่คิดถึงหรอก",
+        "คิดอีกที 😜",
+        "แน่ใจหรอ",
+        "ปุ่มนี้มีบั๊กนะ",
+        "ลองกดอีกปุ่มไหม",
+        "ยอมได้แล้วว 555"
+      ],
+      finalTitle: "เย้! น่ารักมากเลยย ✅",
+      finalSubtitle: "งั้นไปนอนได้ ฝันดีน้าา"
+    };
+
+    // =========================================================
+    //  DOM References & State
+    // =========================================================
+    const bodyEl = document.body;
+    const crtOverlay = document.getElementById("crt-overlay");
+    const pastelBgLayer = document.getElementById("pastel-bg-layer");
+    const confettiCanvas = document.getElementById("confetti-canvas");
+
+    const phase1 = document.getElementById("phase-1");
+    const phase2 = document.getElementById("phase-2");
+    const phase3 = document.getElementById("phase-3");
+
+    const terminalWindow = document.getElementById("terminal-window");
+    const terminalOutput = document.getElementById("terminal-output");
+    const progressWrap = document.getElementById("terminal-progress-wrap");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressBarFill = document.getElementById("progress-bar-fill");
+    const asciiBar = document.getElementById("ascii-bar");
+
+    const targetBadge = document.getElementById("target-badge");
+    const questionTitleEl = document.getElementById("question-title");
+    const questionTextEl = document.getElementById("question-text");
+    const buttonsContainer = document.getElementById("buttons-container");
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+
+    const finalTitleEl = document.getElementById("final-title");
+    const finalSubtitleEl = document.getElementById("final-subtitle");
+    const ticketGuestEl = document.getElementById("ticket-guest");
+    const ticketTimeEl = document.getElementById("ticket-time");
+    const btnReplay = document.getElementById("btn-replay");
+
+    let noAttemptCount = 0;
+    let lastEscapeTime = 0;
+    let isTerminalRunning = false;
+    let confettiAnimId = null;
+
+    const REACTION_EMOJIS = ["😜", "💨", "อิอิ", "ฮั่นแน่~", "กดไม่ทันหรอก!", "🥺", "✨"];
+
+    // =========================================================
+    //  Initialize Text from CONFIG
+    // =========================================================
+    function applyConfig() {
+      targetBadge.textContent = `Target: ${CONFIG.targetName}`;
+      questionTitleEl.textContent = CONFIG.questionTitle;
+      questionTextEl.textContent = CONFIG.questionText;
+      btnYes.textContent = CONFIG.yesText;
+      btnNo.textContent = CONFIG.noTexts[0] || "ไม่ไป";
+      finalTitleEl.textContent = CONFIG.finalTitle;
+      finalSubtitleEl.textContent = CONFIG.finalSubtitle;
+      ticketGuestEl.textContent = CONFIG.targetName;
+    }
+
+    // =========================================================
+    //  Utility: Sleep
+    // =========================================================
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    // =========================================================
+    //  PHASE 1: Hacker Terminal Typewriter Sequence
+    // =========================================================
+    async function runTerminalPhase() {
+      if (isTerminalRunning) return;
+      isTerminalRunning = true;
+
+      // Reset Terminal UI
+      terminalOutput.innerHTML = "";
+      progressWrap.style.opacity = "0";
+      progressBarFill.style.width = "0%";
+      progressPercent.textContent = "0%";
+      asciiBar.textContent = "[--------------------]";
+
+      const lines = [
+        { text: "> Connecting to Instagram_DM... OK", cls: "terminal-glow", speed: 24, pause: 320 },
+        { text: `> Identifying target: ${CONFIG.targetName}`, cls: "terminal-glow", speed: 28, pause: 360 },
+        { text: "> Scanning smile_level... 99.9%", cls: "terminal-glow", speed: 26, pause: 380 },
+        { text: "> Checking cuteness_index... [OVERFLOW]", cls: "terminal-warn", speed: 25, pause: 420 },
+        { text: "> WARNING: System cannot handle this level of cuteness!", cls: "terminal-err font-semibold", speed: 22, pause: 520 },
+        { text: "> Rebooting into Cute Mode...", cls: "text-pink-400 font-semibold", speed: 28, pause: 300 }
+      ];
+
+      // Create active blinking cursor
+      const cursor = document.createElement("span");
+      cursor.className = "cursor-blink";
+
+      for (const line of lines) {
+        const p = document.createElement("div");
+        p.className = line.cls;
+        terminalOutput.appendChild(p);
+
+        for (let i = 0; i < line.text.length; i++) {
+          p.textContent = line.text.slice(0, i + 1);
+          p.appendChild(cursor);
+          await sleep(line.speed);
+        }
+        await sleep(line.pause);
+      }
+
+      // Show & Animate Progress Bar (0% -> 100%)
+      progressWrap.style.opacity = "1";
+      const totalSteps = 20;
+      for (let step = 0; step <= totalSteps; step++) {
+        const pct = Math.round((step / totalSteps) * 100);
+        progressPercent.textContent = `${pct}%`;
+        progressBarFill.style.width = `${pct}%`;
+
+        const filled = "#".repeat(step);
+        const empty = "-".repeat(totalSteps - step);
+        asciiBar.textContent = `[${filled}${empty}]`;
+
+        await sleep(55);
+      }
+
+      await sleep(220);
+
+      // Brief Playful Glitch before transitioning to Phase 2
+      terminalWindow.classList.add("glitch-active");
+      await sleep(460);
+      terminalWindow.classList.remove("glitch-active");
+
+      isTerminalRunning = false;
+      enterPhase2();
+    }
+
+    // =========================================================
+    //  PHASE 2: Cute Pastel & Runaway Button Logic
+    // =========================================================
+    function enterPhase2() {
+      // Switch theme to Pastel
+      crtOverlay.style.opacity = "0";
+      bodyEl.classList.add("pastel-mode");
+      pastelBgLayer.style.opacity = "1";
+      initFloatingPastelBg();
+
+      // Swap Phases
+      phase1.classList.remove("phase-visible");
+      phase1.classList.add("phase-hidden");
+
+      phase2.classList.remove("phase-hidden");
+      phase2.classList.add("phase-visible");
+    }
+
+    // Create subtle floating hearts & sparkles in background
+    function initFloatingPastelBg() {
+      if (pastelBgLayer.children.length > 0) return;
+      const icons = ["💖", "✨", "🌸", "💕", "⭐", "🎀"];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "bg-float-item";
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${Math.random() * 94 + 3}%`;
+        el.style.fontSize = `${Math.random() * 14 + 14}px`;
+        el.style.animationDuration = `${Math.random() * 7 + 8}s`;
+        el.style.animationDelay = `${Math.random() * 6}s`;
+        pastelBgLayer.appendChild(el);
+      }
+    }
+
+    // Spawn tiny floating reaction text/emoji where the user tried to tap
+    function spawnReaction(x, y) {
+      const el = document.createElement("div");
+      el.className = "reaction-pop text-pink-500 drop-shadow-sm";
+      el.textContent = REACTION_EMOJIS[noAttemptCount % REACTION_EMOJIS.length];
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    // Teleport the "No" button to a safe random position inside viewport
+    function escapeNoButton(event) {
+      // Prevent double firing on mobile (touchstart + mouseenter/click)
+      const now = Date.now();
+      if (now - lastEscapeTime < 120) return;
+      lastEscapeTime = now;
+
+      if (event && event.type === "touchstart") {
+        event.preventDefault();
+      }
+
+      // Get pointer position for reaction pop
+      let popX = window.innerWidth / 2;
+      let popY = window.innerHeight / 2;
+      if (event) {
+        if (event.touches && event.touches.length > 0) {
+          popX = event.touches[0].clientX;
+          popY = event.touches[0].clientY;
+        } else if (typeof event.clientX === "number") {
+          popX = event.clientX;
+          popY = event.clientY;
+        }
+      }
+      spawnReaction(popX, popY);
+
+      // Update attempt counter & cycle teasing text
+      noAttemptCount++;
+      const nextTextIndex = noAttemptCount % CONFIG.noTexts.length;
+      btnNo.textContent = CONFIG.noTexts[nextTextIndex];
+
+      // Grow the "Yes" button slightly each time (capped at 1.45x)
+      const newScale = Math.min(1 + noAttemptCount * 0.08, 1.45);
+      btnYes.style.transform = `scale(${newScale})`;
+
+      // Move button to body with fixed positioning so it can roam freely
+      if (btnNo.parentElement !== document.body) {
+        const rect = btnNo.getBoundingClientRect();
+        btnNo.style.position = "fixed";
+        btnNo.style.width = "auto";
+        btnNo.style.left = `${rect.left}px`;
+        btnNo.style.top = `${rect.top}px`;
+        btnNo.style.margin = "0";
+        document.body.appendChild(btnNo);
+      }
+
+      // Measure button dimensions after text update
+      const btnRect = btnNo.getBoundingClientRect();
+      const btnW = btnRect.width || 120;
+      const btnH = btnRect.height || 46;
+
+      // Safe viewport boundaries (padding so it never clips off-screen or hits top bar)
+      const padX = 20;
+      const padTop = 70;
+      const padBottom = 36;
+
+      const maxX = Math.max(padX, window.innerWidth - btnW - padX);
+      const maxY = Math.max(padTop, window.innerHeight - btnH - padBottom);
+
+      // Pick a random position that is noticeably far from current position
+      let targetX = padX + Math.random() * (maxX - padX);
+      let targetY = padTop + Math.random() * (maxY - padTop);
+
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const dist = Math.hypot(targetX - btnRect.left, targetY - btnRect.top);
+        if (dist > 90) break;
+        targetX = padX + Math.random() * (maxX - padX);
+        targetY = padTop + Math.random() * (maxY - padTop);
+      }
+
+      btnNo.style.left = `${Math.round(targetX)}px`;
+      btnNo.style.top = `${Math.round(targetY)}px`;
+    }
+
+    // Bind both mobile touch and desktop hover/click
+    btnNo.addEventListener("touchstart", escapeNoButton, { passive: false });
+    btnNo.addEventListener("mouseenter", escapeNoButton);
+    btnNo.addEventListener("click", escapeNoButton);
+
+    // =========================================================
+    //  PHASE 3: Victory Celebration & Canvas Confetti
+    // =========================================================
+    function enterPhase3() {
+      // Hide runaway button if it's floating on body
+      btnNo.style.display = "none";
+
+      // Update ticket timestamp
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+      ticketTimeEl.textContent = `วันนี้ ${timeStr} น.`;
+
+      // Swap Phases
+      phase2.classList.remove("phase-visible");
+      phase2.classList.add("phase-hidden");
+
+      phase3.classList.remove("phase-hidden");
+      phase3.classList.add("phase-visible");
+
+      // Launch Confetti & Hearts
+      startConfetti();
+    }
+
+    btnYes.addEventListener("click", enterPhase3);
+
+    // =========================================================
+    //  HTML5 Canvas Confetti & Floating Hearts Engine
+    // =========================================================
+    let particles = [];
+    const CONFETTI_COLORS = ["#f472b6", "#fb7185", "#fbbf24", "#a78bfa", "#34d399", "#60a5fa"];
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeConfettiCanvas);
+
+    function createParticles() {
+      particles = [];
+      const count = 85;
+      for (let i = 0; i < count; i++) {
+        const isHeart = Math.random() < 0.35;
+        particles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height * 0.8 - 20,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: Math.random() * 2.8 + 2.2,
+          size: isHeart ? Math.random() * 8 + 10 : Math.random() * 6 + 5,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 8,
+          isHeart
+        });
+      }
+    }
+
+    function drawHeart(ctx, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function startConfetti() {
+      confettiCanvas.classList.remove("hidden");
+      resizeConfettiCanvas();
+      createParticles();
+
+      const ctx = confettiCanvas.getContext("2d");
+
+      function animate() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+
+          // Wrap around smoothly
+          if (p.y > confettiCanvas.height + 24) {
+            p.y = -20;
+            p.x = Math.random() * confettiCanvas.width;
+          }
+
+          ctx.save();
+          if (p.isHeart) {
+            drawHeart(ctx, p.x, p.y, p.size, p.color);
+          } else {
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          }
+          ctx.restore();
+        }
+
+        confettiAnimId = requestAnimationFrame(animate);
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      animate();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      confettiCanvas.classList.add("hidden");
+    }
+
+    // =========================================================
+    //  Replay / Reset Flow
+    // =========================================================
+    function resetAll() {
+      stopConfetti();
+
+      // Reset Phase 2 buttons back to original state
+      noAttemptCount = 0;
+      btnYes.style.transform = "scale(1)";
+      btnNo.textContent = CONFIG.noTexts[0] || "ไม่ไป";
+      btnNo.style.display = "";
+      btnNo.style.position = "";
+      btnNo.style.left = "";
+      btnNo.style.top = "";
+      btnNo.style.width = "";
+      btnNo.style.margin = "";
+      if (btnNo.parentElement !== buttonsContainer) {
+        buttonsContainer.appendChild(btnNo);
+      }
+
+      // Reset Theme back to Dark Hacker Mode
+      bodyEl.classList.remove("pastel-mode");
+      crtOverlay.style.opacity = "0.55";
+      pastelBgLayer.style.opacity = "0";
+
+      // Swap Phases back to Phase 1
+      phase3.classList.remove("phase-visible");
+      phase3.classList.add("phase-hidden");
+      phase2.classList.remove("phase-visible");
+      phase2.classList.add("phase-hidden");
+
+      phase1.classList.remove("phase-hidden");
+      phase1.classList.add("phase-visible");
+
+      // Re-run Terminal animation
+      setTimeout(runTerminalPhase, 250);
+    }
+
+    btnReplay.addEventListener("click", resetAll);
+
+    // =========================================================
+    //  Boot on Window Load
+    // =========================================================
+    window.addEventListener("load", () => {
+      applyConfig();
+      runTerminalPhase();
+    });
+  </script>
+</body>
+</html>
