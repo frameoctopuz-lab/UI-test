@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>scan_heart.exe</title>
 
   <!-- Google Fonts: Prompt (Cute Thai UI) & JetBrains Mono (Hacker Terminal) -->
@@ -24,24 +24,21 @@
       --neon-err: #ff5f56;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-dark);
-      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-      -webkit-user-select: none;
-    }
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
 
     .font-mono-tech {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
