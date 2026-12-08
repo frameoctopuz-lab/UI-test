@@ -2,10 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>scan_heart.exe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday น้องปูน 🎂✨ (12.12)</title>
 
-  <!-- Google Fonts: Prompt (Cute Thai UI) & JetBrains Mono (Hacker Terminal) -->
+  <!-- Google Fonts: Prompt (Cute Thai UI) & JetBrains Mono (Terminal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,9 +14,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    /* =========================================
-       Base & Typography Setup
-    ========================================= */
     :root {
       --bg-dark: #0d1117;
       --neon-green: #00ff88;
@@ -24,21 +21,29 @@
       --neon-err: #ff5f56;
     }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-html, body {
-  width: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      transition: background 0.8s ease;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 16px 0;
+    }
 
     .font-mono-tech {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -91,7 +96,6 @@ html, body {
       50% { opacity: 0; }
     }
 
-    /* Playful Glitch Transition */
     .glitch-active {
       animation: glitch-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
@@ -106,28 +110,27 @@ html, body {
     }
 
     /* =========================================
-       Phase 2 & 3: Cute Pastel Theme
+       Pastel Birthday Theme (Phase 2, 3, 4)
     ========================================= */
     body.pastel-mode {
-      background: linear-gradient(135deg, #ffe4ec 0%, #ffedd5 50%, #ede9fe 100%);
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff1e6 48%, #ede9fe 100%);
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 20px 45px -12px rgba(244, 114, 182, 0.25), 0 8px 20px -8px rgba(167, 139, 250, 0.18);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 22px 48px -12px rgba(244, 114, 182, 0.28), 0 8px 20px -8px rgba(167, 139, 250, 0.2);
     }
 
-    /* Cute Bouncing Character */
     .bounce-cute {
-      animation: bounceCute 2.2s ease-in-out infinite;
+      animation: bounceCute 2.3s ease-in-out infinite;
     }
 
     @keyframes bounceCute {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.04); }
+      50% { transform: translateY(-8px) scale(1.03); }
     }
 
     /* Floating Background Sparkles/Hearts */
@@ -141,45 +144,84 @@ html, body {
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.65;
-      }
-      85% {
-        opacity: 0.5;
-      }
-      100% {
-        transform: translateY(-115vh) rotate(35deg) scale(1.15);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-115vh) rotate(35deg) scale(1.15); opacity: 0; }
     }
 
-    /* Floating Reaction Toast when tapping No */
+    /* Floating Reaction Toast */
     .reaction-pop {
       position: fixed;
       pointer-events: none;
-      z-index: 60;
-      font-size: 1.35rem;
+      z-index: 70;
+      font-size: 1.15rem;
       font-weight: 600;
-      animation: popFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+      animation: popFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes popFloat {
-      0% {
-        transform: translate(-50%, 0) scale(0.6);
-        opacity: 0;
-      }
-      25% {
-        transform: translate(-50%, -18px) scale(1.15);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(-50%, -58px) scale(0.95);
-        opacity: 0;
-      }
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+      25% { transform: translate(-50%, -18px) scale(1.12); opacity: 1; }
+      100% { transform: translate(-50%, -62px) scale(0.95); opacity: 0; }
+    }
+
+    /* Candle Flame Flicker & Smoke */
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flicker 0.55s ease-in-out infinite alternate;
+      cursor: pointer;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.08, 0.96) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.08) rotate(-1deg); opacity: 0.9; }
+    }
+
+    .candle-out .candle-flame,
+    .candle-out .flame-glow {
+      opacity: 0;
+      transform: scale(0.2);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .candle-smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle-out .candle-smoke {
+      animation: smokeRise 1.3s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      25% { opacity: 0.7; transform: translateY(-8px) scale(1); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.5); }
+    }
+
+    .candle-hit {
+      cursor: pointer;
+    }
+
+    /* Envelope Animation */
+    .envelope-wrap {
+      perspective: 900px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .envelope-wrap:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
     }
 
     /* Ticket Perforation Cutouts */
@@ -198,21 +240,23 @@ html, body {
 
     /* Smooth Phase Visibility */
     .phase-section {
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .phase-hidden {
       opacity: 0;
       pointer-events: none;
       transform: scale(0.96);
       position: absolute;
+      visibility: hidden;
     }
     .phase-visible {
       opacity: 1;
       pointer-events: auto;
       transform: scale(1);
+      position: relative;
+      visibility: visible;
     }
 
-    /* Button Touch & Smooth Scaling */
     .btn-touch {
       touch-action: manipulation;
     }
@@ -224,23 +268,43 @@ html, body {
     #btn-no {
       transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
     }
+
+    /* Compliment Pop Animation */
+    .compliment-pop {
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
 </head>
-<body class="relative flex items-center justify-center w-full h-full overflow-hidden">
+<body class="relative flex items-center justify-center w-full overflow-x-hidden">
 
-  <!-- Subtle CRT Scanline Overlay (Active in Phase 1) -->
+  <!-- CRT Scanline Overlay (Phase 1) -->
   <div id="crt-overlay" class="crt-overlay"></div>
 
-  <!-- Floating Pastel Background Elements Container (Active in Phase 2 & 3) -->
+  <!-- Floating Pastel Background Elements (Phase 2-4) -->
   <div id="pastel-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden opacity-0 transition-opacity duration-700 z-0"></div>
 
-  <!-- Confetti Canvas (Active in Phase 3) -->
+  <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
 
+  <!-- Music Toggle Pill (Visible in Phase 2-4) -->
+  <button
+    id="btn-music"
+    type="button"
+    class="btn-touch fixed top-4 right-4 z-50 hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-pink-200 text-pink-600 text-xs font-semibold shadow-md hover:bg-white transition-all cursor-pointer"
+    aria-label="Toggle birthday music"
+  >
+    <span id="music-icon">🎵</span>
+    <span id="music-label">เปิดเพลง</span>
+  </button>
+
   <!-- =========================================================
-       PHASE 1: HACKER TERMINAL SCREEN
+       PHASE 1: TERMINAL BIRTHDAY SCAN (birthday_1212.exe)
   ========================================================= -->
-  <section id="phase-1" class="phase-section phase-visible relative z-20 w-full max-w-md px-4">
+  <section id="phase-1" class="phase-section phase-visible z-20 w-full max-w-md px-4">
     <div id="terminal-window" class="w-full rounded-2xl overflow-hidden border border-emerald-500/30 bg-[#0d1117]/95 shadow-[0_0_40px_rgba(0,255,136,0.12)]">
       <!-- Terminal Window Header -->
       <div class="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-emerald-500/20">
@@ -249,22 +313,22 @@ html, body {
           <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
           <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
         </div>
-        <span class="font-mono-tech text-xs text-emerald-400/80 tracking-wider">scan_heart.exe</span>
+        <span class="font-mono-tech text-xs text-emerald-400/80 tracking-wider">birthday_1212.exe</span>
         <div class="w-10"></div>
       </div>
 
       <!-- Terminal Body -->
-      <div class="p-5 font-mono-tech text-xs sm:text-sm leading-relaxed min-h-[270px] flex flex-col justify-between">
+      <div class="p-5 font-mono-tech text-xs sm:text-sm leading-relaxed min-h-[290px] flex flex-col justify-between">
         <div id="terminal-output" class="space-y-2 break-words"></div>
 
         <!-- Progress Bar Section -->
         <div id="terminal-progress-wrap" class="mt-5 opacity-0 transition-opacity duration-300">
           <div class="flex justify-between text-[11px] terminal-glow mb-1.5">
-            <span>LOADING CUTE_MODE.SYS</span>
+            <span>LOADING LV28_SURPRISE.SYS</span>
             <span id="progress-percent">0%</span>
           </div>
           <div class="w-full h-3 rounded-full bg-emerald-950/90 border border-emerald-500/40 overflow-hidden p-0.5">
-            <div id="progress-bar-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-pink-400 transition-all duration-100"></div>
+            <div id="progress-bar-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-amber-300 transition-all duration-100"></div>
           </div>
           <div id="ascii-bar" class="text-[10px] text-emerald-400/70 mt-1 tracking-tighter truncate">[--------------------]</div>
         </div>
@@ -273,121 +337,313 @@ html, body {
   </section>
 
   <!-- =========================================================
-       PHASE 2: CUTE PASTEL INTERACTIVE CARD + RUNAWAY BUTTON
+       PHASE 2: INTERACTIVE BIRTHDAY CAKE (BLOW THE CANDLES)
   ========================================================= -->
-  <section id="phase-2" class="phase-section phase-hidden relative z-20 w-full max-w-sm px-5">
-    <div class="glass-card rounded-3xl p-6 sm:p-7 text-center relative">
-      <!-- Cute Animated SVG Character -->
-      <div class="flex justify-center mb-4">
-        <div class="bounce-cute w-24 h-24 rounded-full bg-gradient-to-tr from-pink-200 via-rose-100 to-amber-100 flex items-center justify-center shadow-inner border-2 border-white">
-          <svg viewBox="0 0 100 100" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Cute Blob Cat / Heart Character -->
-            <path d="M22 32 L30 16 L42 26 C47 25 53 25 58 26 L70 16 L78 32 C84 40 86 52 84 64 C81 79 68 86 50 86 C32 86 19 79 16 64 C14 52 16 40 22 32 Z" fill="#FFF0F5" stroke="#F472B6" stroke-width="3.5" stroke-linejoin="round"/>
-            <!-- Blushing Cheeks -->
-            <ellipse cx="31" cy="59" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8"/>
-            <ellipse cx="69" cy="59" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8"/>
-            <!-- Eyes -->
-            <circle cx="37" cy="50" r="4" fill="#4C1D95"/>
-            <circle cx="38.5" cy="48.5" r="1.4" fill="#FFFFFF"/>
-            <circle cx="63" cy="50" r="4" fill="#4C1D95"/>
-            <circle cx="64.5" cy="48.5" r="1.4" fill="#FFFFFF"/>
-            <!-- Cute Smile -->
-            <path d="M44 58 Q50 64 56 58" stroke="#4C1D95" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <!-- Floating Mini Heart -->
-            <path d="M78 20 C78 16 83 14 85 17 C87 14 92 16 92 20 C92 24 85 28 85 28 C85 28 78 24 78 20 Z" fill="#FB7185"/>
+  <section id="phase-2" class="phase-section phase-hidden z-20 w-full max-w-sm px-4">
+    <div class="glass-card rounded-3xl p-6 text-center relative">
+      <!-- Top Level Badge -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-pink-100 to-amber-100 text-pink-600 text-xs font-semibold mb-3 border border-pink-200/70">
+        <span>✨</span>
+        <span id="cake-badge">12.12 • Lv. 28 Unlocked!</span>
+      </div>
+
+      <h1 id="cake-title" class="text-xl sm:text-2xl font-bold text-slate-800 mb-1.5 leading-snug">
+        เป่าเทียนวันเกิดกัน! 🎂
+      </h1>
+      <p id="cake-subtitle" class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+        อธิษฐานในใจ แล้วแตะที่เปลวเทียนให้ดับครบ 3 เล่มนะครับ
+      </p>
+
+      <!-- Interactive Cute SVG Birthday Cake -->
+      <div class="flex justify-center my-2">
+        <svg id="cake-svg" viewBox="0 0 260 220" class="w-60 h-52 select-none overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plate Shadow -->
+          <ellipse cx="130" cy="204" rx="95" ry="12" fill="#FBCFE8" opacity="0.65" />
+          <ellipse cx="130" cy="200" rx="88" ry="10" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="2" />
+
+          <!-- Cake Bottom Layer -->
+          <rect x="48" y="138" width="164" height="58" rx="16" fill="#FDE2E4" stroke="#F472B6" stroke-width="2.5" />
+          <!-- Bottom Frosting Wave -->
+          <path d="M48 152 Q64 166 80 152 Q96 166 112 152 Q128 166 144 152 Q160 166 176 152 Q192 166 212 152 L212 144 Q212 138 200 138 L60 138 Q48 138 48 144 Z" fill="#FFF5F7" />
+          <!-- Sprinkles on Bottom -->
+          <circle cx="72" cy="176" r="3" fill="#FB7185" />
+          <circle cx="96" cy="182" r="2.8" fill="#A78BFA" />
+          <circle cx="130" cy="174" r="3.2" fill="#FBBF24" />
+          <circle cx="164" cy="182" r="2.8" fill="#34D399" />
+          <circle cx="188" cy="175" r="3" fill="#60A5FA" />
+
+          <!-- Cake Top Layer -->
+          <rect x="70" y="92" width="120" height="48" rx="14" fill="#FFF0F5" stroke="#F472B6" stroke-width="2.5" />
+          <!-- Top Pink Icing Drip -->
+          <path d="M70 104 Q82 118 94 104 Q106 118 118 104 Q130 120 142 104 Q154 118 166 104 Q178 118 190 104 L190 98 Q190 92 180 92 L80 92 Q70 92 70 98 Z" fill="#F9A8D4" />
+
+          <!-- Cute Mini Face on Cake -->
+          <circle cx="114" cy="124" r="3" fill="#4C1D95" />
+          <circle cx="146" cy="124" r="3" fill="#4C1D95" />
+          <ellipse cx="106" cy="128" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.8" />
+          <ellipse cx="154" cy="128" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.8" />
+          <path d="M124 126 Q130 132 136 126" stroke="#4C1D95" stroke-width="2.3" stroke-linecap="round" fill="none" />
+
+          <!-- Cute Strawberries -->
+          <circle cx="82" cy="90" r="6.5" fill="#FB7185" />
+          <circle cx="178" cy="90" r="6.5" fill="#FB7185" />
+
+          <!-- CANDLE 1 (Left) -->
+          <g id="candle-0" class="candle-group candle-hit" data-index="0">
+            <!-- Invisible large tap target -->
+            <rect x="82" y="22" width="32" height="72" fill="transparent" />
+            <!-- Candle Body -->
+            <rect x="93" y="54" width="10" height="38" rx="4" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8" />
+            <path d="M93 64 L103 60 M93 74 L103 70 M93 84 L103 80" stroke="#F59E0B" stroke-width="1.5" opacity="0.55" />
+            <!-- Wick -->
+            <line x1="98" y1="54" x2="98" y2="48" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Glow -->
+            <circle class="flame-glow" cx="98" cy="39" r="14" fill="#FDE047" opacity="0.32" />
+            <!-- Flame -->
+            <g class="candle-flame">
+              <path d="M98 25 C104 33 105 42 98 48 C91 42 92 33 98 25 Z" fill="#FB923C" />
+              <path d="M98 32 C101 37 101 43 98 46 C95 43 95 37 98 32 Z" fill="#FEF08A" />
+            </g>
+            <!-- Smoke -->
+            <g class="candle-smoke">
+              <circle cx="98" cy="42" r="4" fill="#CBD5E1" />
+              <circle cx="101" cy="34" r="5" fill="#E2E8F0" />
+            </g>
+          </g>
+
+          <!-- CANDLE 2 (Center) -->
+          <g id="candle-1" class="candle-group candle-hit" data-index="1">
+            <rect x="114" y="14" width="32" height="80" fill="transparent" />
+            <rect x="125" y="46" width="10" height="46" rx="4" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.8" />
+            <path d="M125 56 L135 52 M125 66 L135 62 M125 76 L135 72 M125 86 L135 82" stroke="#8B5CF6" stroke-width="1.5" opacity="0.55" />
+            <line x1="130" y1="46" x2="130" y2="40" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+            <circle class="flame-glow" cx="130" cy="31" r="15" fill="#FDE047" opacity="0.35" />
+            <g class="candle-flame">
+              <path d="M130 16 C136 25 137 34 130 40 C123 34 124 25 130 16 Z" fill="#FB923C" />
+              <path d="M130 23 C133 29 133 35 130 38 C127 35 127 29 130 23 Z" fill="#FEF08A" />
+            </g>
+            <g class="candle-smoke">
+              <circle cx="130" cy="34" r="4" fill="#CBD5E1" />
+              <circle cx="133" cy="26" r="5" fill="#E2E8F0" />
+            </g>
+          </g>
+
+          <!-- CANDLE 3 (Right) -->
+          <g id="candle-2" class="candle-group candle-hit" data-index="2">
+            <rect x="146" y="22" width="32" height="72" fill="transparent" />
+            <rect x="157" y="54" width="10" height="38" rx="4" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="1.8" />
+            <path d="M157 64 L167 60 M157 74 L167 70 M157 84 L167 80" stroke="#0EA5E9" stroke-width="1.5" opacity="0.55" />
+            <line x1="162" y1="54" x2="162" y2="48" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+            <circle class="flame-glow" cx="162" cy="39" r="14" fill="#FDE047" opacity="0.32" />
+            <g class="candle-flame">
+              <path d="M162 25 C168 33 169 42 162 48 C155 42 156 33 162 25 Z" fill="#FB923C" />
+              <path d="M162 32 C165 37 165 43 162 46 C159 43 159 37 162 32 Z" fill="#FEF08A" />
+            </g>
+            <g class="candle-smoke">
+              <circle cx="162" cy="42" r="4" fill="#CBD5E1" />
+              <circle cx="165" cy="34" r="5" fill="#E2E8F0" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Candle Counter / Next Action -->
+      <div id="candle-status" class="text-xs font-medium text-pink-500 mb-3">
+        เหลือเทียนอีก <span id="candles-left">3</span> เล่ม 🕯️
+      </div>
+
+      <button
+        id="btn-blow-all"
+        type="button"
+        class="btn-touch px-5 py-2.5 rounded-2xl bg-pink-100 hover:bg-pink-200/80 text-pink-600 text-xs font-semibold transition-all cursor-pointer"
+      >
+        🌬️ เป่าทีเดียวหมดเลย
+      </button>
+
+      <button
+        id="btn-to-letter"
+        type="button"
+        class="btn-touch hidden w-full mt-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-300/60 active:scale-95 transition-all cursor-pointer"
+      >
+        เปิดซองการ์ดจากพี่ 💌
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PHASE 3: SECRET ENVELOPE + BIRTHDAY CARD + RUNAWAY QUESTION
+  ========================================================= -->
+  <section id="phase-3" class="phase-section phase-hidden z-20 w-full max-w-sm px-4">
+    <!-- Step 3A: Closed Envelope -->
+    <div id="envelope-stage" class="glass-card rounded-3xl p-7 text-center">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-semibold mb-4">
+        <span>💌</span>
+        <span>Secret Birthday Letter</span>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-800 mb-1.5">
+        พี่มีอะไรจะบอกน้องปูน
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 mb-6">
+        แตะที่ซองจดหมายเพื่อเปิดอ่านนะครับ
+      </p>
+
+      <!-- Cute SVG Envelope -->
+      <div id="envelope-btn" class="envelope-wrap flex justify-center mb-4">
+        <svg viewBox="0 0 220 150" class="w-52 h-36 drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Back Body -->
+          <rect x="10" y="20" width="200" height="120" rx="16" fill="#FFE4EC" stroke="#F472B6" stroke-width="3" />
+          <!-- Letter peeking inside -->
+          <rect x="26" y="34" width="168" height="92" rx="10" fill="#FFFFFF" />
+          <line x1="48" y1="58" x2="172" y2="58" stroke="#FBCFE8" stroke-width="4" stroke-linecap="round" />
+          <line x1="48" y1="74" x2="152" y2="74" stroke="#FBCFE8" stroke-width="4" stroke-linecap="round" />
+          <!-- Front Pocket -->
+          <path d="M12 136 L110 78 L208 136" fill="#FFF0F5" stroke="#F472B6" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M12 24 L110 88 L208 24" fill="none" stroke="#F9A8D4" stroke-width="2" />
+          <!-- Top Flap -->
+          <g class="envelope-flap">
+            <path d="M12 24 Q110 100 208 24 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Heart Seal -->
+            <circle cx="110" cy="64" r="15" fill="#FB7185" />
+            <path d="M110 71 C110 71 102 65.5 102 61 C102 58.2 104.5 56.5 107 57.5 C108.5 58 109.5 59.3 110 60.4 C110.5 59.3 111.5 58 113 57.5 C115.5 56.5 118 58.2 118 61 C118 65.5 110 71 110 71 Z" fill="#FFFFFF" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="text-xs text-pink-500 font-medium animate-pulse">
+        ✨ แตะที่ซองเลย ✨
+      </p>
+    </div>
+
+    <!-- Step 3B: Opened Birthday Card + Runaway Question -->
+    <div id="letter-stage" class="glass-card rounded-3xl p-6 text-center relative hidden">
+      <!-- Cute Character Avatar -->
+      <div class="flex justify-center mb-3">
+        <div class="bounce-cute w-20 h-20 rounded-full bg-gradient-to-tr from-pink-200 via-rose-100 to-amber-100 flex items-center justify-center shadow-inner border-2 border-white">
+          <svg viewBox="0 0 100 100" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 34 L30 18 L42 28 C47 27 53 27 58 28 L70 18 L78 34 C84 42 86 54 84 66 C81 80 68 87 50 87 C32 87 19 80 16 66 C14 54 16 42 22 34 Z" fill="#FFF0F5" stroke="#F472B6" stroke-width="3.5" stroke-linejoin="round" />
+            <ellipse cx="31" cy="60" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8" />
+            <ellipse cx="69" cy="60" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8" />
+            <circle cx="37" cy="51" r="4" fill="#4C1D95" />
+            <circle cx="38.5" cy="49.5" r="1.4" fill="#FFFFFF" />
+            <circle cx="63" cy="51" r="4" fill="#4C1D95" />
+            <circle cx="64.5" cy="49.5" r="1.4" fill="#FFFFFF" />
+            <path d="M44 59 Q50 65 56 59" stroke="#4C1D95" stroke-width="3" stroke-linecap="round" fill="none" />
+            <!-- Mini Party Hat -->
+            <path d="M42 26 L50 8 L58 26 Z" fill="#FBBF24" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="50" cy="7" r="3.5" fill="#FB7185" />
           </svg>
         </div>
       </div>
 
       <!-- Status Pill -->
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/90 text-pink-600 text-xs font-medium mb-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/90 text-pink-600 text-xs font-semibold mb-3">
         <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
-        <span id="target-badge">Target: คนน่ารัก</span>
+        <span id="target-badge">Happy 28th Birthday • น้องปูน</span>
       </div>
 
-      <!-- Question Title & Text -->
-      <h1 id="question-title" class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
-        ระบบประมวลผลเสร็จแล้ว!
-      </h1>
-      <p id="question-text" class="text-sm sm:text-base text-slate-600 mb-7 leading-relaxed">
-        อาทิตย์นี้ว่างไปหาของอร่อยกินกันไหม?
+      <!-- Birthday Wish Box -->
+      <div class="bg-gradient-to-br from-pink-50/90 to-amber-50/70 border border-pink-200/70 rounded-2xl p-4 mb-5 text-left">
+        <h2 id="wish-title" class="text-base sm:text-lg font-bold text-slate-800 mb-1.5 text-center">
+          สุขสันต์วันเกิดนะครับ น้องปูน 🎂💖
+        </h2>
+        <p id="wish-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+          มีความสุขมากๆนะครับน้องปูนนน น่ารักแบบนี้ไปนานๆเลย ขอให้ปีที่ 28 นี้มีแต่รอยยิ้ม เรื่องดีๆ และคนใจดีอยู่รอบตัวเสมอนะครับ (รวมถึงพี่ด้วย 😉)
+        </p>
+      </div>
+
+      <!-- Flirty Question -->
+      <p id="question-text" class="text-sm sm:text-base font-semibold text-slate-800 mb-5 leading-snug">
+        วันเกิดปีนี้ ให้พี่พาไปเลี้ยงของอร่อยได้ไหมครับ? 🍰✨
       </p>
 
       <!-- Action Buttons Container -->
-      <div id="buttons-container" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 min-h-[112px] sm:min-h-[64px]">
-        <!-- Primary YES Button -->
+      <div id="buttons-container" class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[108px] sm:min-h-[60px]">
         <button
           id="btn-yes"
           type="button"
           class="btn-touch w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 text-white font-semibold text-base shadow-lg shadow-pink-300/60 active:scale-95 cursor-pointer z-20"
         >
-          ไปสิ! 🍔
+          ไปสิ! พี่เลี้ยงนะ 🍰
         </button>
 
-        <!-- Runaway NO Button -->
         <button
           id="btn-no"
           type="button"
-          class="btn-touch w-full sm:w-auto px-6 py-3 rounded-2xl bg-white/90 text-slate-500 font-medium text-sm border border-slate-200 shadow-sm active:scale-95 cursor-pointer z-30 whitespace-nowrap"
+          class="btn-touch w-full sm:w-auto px-6 py-3 rounded-2xl bg-white/95 text-slate-500 font-medium text-sm border border-slate-200 shadow-sm active:scale-95 cursor-pointer z-30 whitespace-nowrap"
         >
-          ไม่ไป
+          ไม่เอาหรอก
         </button>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       PHASE 3: VICTORY CELEBRATION (CONFIRMED TICKET)
+       PHASE 4: BIRTHDAY VIP TICKET + COMPLIMENT GACHA + CONFETTI
   ========================================================= -->
-  <section id="phase-3" class="phase-section phase-hidden relative z-30 w-full max-w-sm px-5">
-    <div class="glass-card rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
-      <!-- Top Celebration Icon -->
-      <div class="text-5xl mb-3 bounce-cute">🎉💖</div>
+  <section id="phase-4" class="phase-section phase-hidden z-30 w-full max-w-sm px-4">
+    <div class="glass-card rounded-3xl p-6 text-center relative overflow-hidden">
+      <div class="text-4xl mb-2 bounce-cute">🎂🎉💖</div>
 
-      <!-- Final Title & Subtitle -->
-      <h2 id="final-title" class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
-        เย้! ระบบบันทึกนัดเรียบร้อย ✅
+      <h2 id="final-title" class="text-xl sm:text-2xl font-bold text-slate-800 mb-1.5 leading-snug">
+        เย้! จองคิววันเกิดเรียบร้อย ✅
       </h2>
-      <p id="final-subtitle" class="text-sm text-slate-600 mb-6 leading-relaxed">
-        แคปหน้าจอนี้ส่งกลับมาในแชทไอจีเป็นหลักฐานได้เลย ห้ามเทนะ!
+      <p id="final-subtitle" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+        แคปหน้าจอนี้ส่งให้พี่ในแชทได้เลยนะ ห้ามเบี้ยวเด็ดขาด!
       </p>
 
-      <!-- Cute Confirmed Appointment Ticket -->
-      <div class="relative bg-gradient-to-br from-pink-50 to-violet-50 border-2 border-dashed border-pink-300 rounded-2xl p-4 mb-6 text-left shadow-inner">
+      <!-- Cute Birthday VIP Ticket -->
+      <div class="relative bg-gradient-to-br from-pink-50 via-rose-50/70 to-violet-50 border-2 border-dashed border-pink-300 rounded-2xl p-4 mb-4 text-left shadow-inner">
         <div class="ticket-notch-left"></div>
         <div class="ticket-notch-right"></div>
 
         <div class="flex items-center justify-between border-b border-pink-200/80 pb-2.5 mb-2.5">
-          <span class="font-mono-tech text-xs font-bold text-pink-600 tracking-wider">TICKET #LOVE-2026</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">
-            CONFIRMED 💖
+          <span class="font-mono-tech text-xs font-bold text-pink-600 tracking-wider">TICKET #HBD-1212</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">
+            LV. 28 VIP ✨
           </span>
         </div>
 
         <div class="space-y-1.5 text-xs sm:text-sm text-slate-700">
-          <div class="flex justify-between">
-            <span class="text-slate-400">VIP Guest:</span>
-            <span id="ticket-guest" class="font-semibold text-slate-800">คนน่ารัก</span>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Birthday Girl:</span>
+            <span id="ticket-guest" class="font-semibold text-slate-800">น้องปูน (1998)</span>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Mission:</span>
-            <span class="font-medium text-pink-600">หาของอร่อยกินกัน 🍔</span>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Birthday Gift:</span>
+            <span id="ticket-gift" class="font-medium text-pink-600">พี่เลี้ยงของอร่อย 1 มื้อ 🍰</span>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Timestamp:</span>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Special Perk:</span>
+            <span id="ticket-perk" class="font-medium text-violet-600">ตามใจน้องปูน 1 วันเต็ม 💖</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Confirmed:</span>
             <span id="ticket-time" class="font-mono-tech text-xs text-slate-500">Just now</span>
           </div>
         </div>
       </div>
 
-      <!-- Subtle Replay Button -->
+      <!-- Bonus Compliment Gacha Box -->
+      <div class="mb-4">
+        <div id="compliment-box" class="hidden mb-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-pink-200 text-xs sm:text-sm text-pink-600 font-medium shadow-sm"></div>
+        <button
+          id="btn-gacha"
+          type="button"
+          class="btn-touch w-full px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-100 via-pink-100 to-amber-100 hover:brightness-95 border border-pink-200/80 text-pink-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+        >
+          🎁 กดสุ่มคำชมพิเศษจากพี่
+        </button>
+      </div>
+
+      <!-- Replay Button -->
       <button
         id="btn-replay"
         type="button"
         class="btn-touch inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-pink-600 hover:bg-pink-50/80 transition-colors cursor-pointer"
       >
         <span>🔄</span>
-        <span>สแกนใหม่อีกรอบ</span>
+        <span>เล่นใหม่อีกรอบ</span>
       </button>
     </div>
   </section>
@@ -398,24 +654,37 @@ html, body {
   <script>
     /**
      * =========================================================
-     *  CONFIG: แก้ไขข้อความและชื่อคนที่คุยด้วยตรงนี้ได้เลยครับ!
+     *  CONFIG: แก้ไขข้อความวันเกิดและชื่อตรงนี้ได้เลยครับ!
      * =========================================================
      */
     const CONFIG = {
-      targetName: "น้องน้ำหวาน", // ชื่อคนที่คุยด้วย (จะไปโชว์ใน Terminal และตั๋ว)
-      questionTitle: "ระบบประมวลผลเสร็จแล้ว!",
-      questionText: "นอนไม่หลับอะสิ คิดถึงพี่อยู่ใช่ไหม ?",
-      yesText: "คิดถึงสิ !!",
+      targetName: "น้องปูน",
+      birthDate: "12.12 • 1998",
+      levelLabel: "Lv. 28 Unlocked!",
+      wishTitle: "สุขสันต์วันเกิดนะครับ น้องปูน 🎂💖",
+      wishMessage: "มีความสุขมากๆนะครับน้องปูนนน น่ารักแบบนี้ไปนานๆเลย ขอให้ปีที่ 28 นี้มีแต่รอยยิ้ม เรื่องดีๆ และคนใจดีอยู่รอบตัวเสมอนะครับ (รวมถึงพี่ด้วย 😉)",
+      questionText: "วันเกิดปีนี้ ให้พี่พาไปเลี้ยงของอร่อยได้ไหมครับ? 🍰✨",
+      yesText: "ไปสิ! พี่เลี้ยงนะ 🍰",
       noTexts: [
-        "ไม่คิดถึงหรอก",
-        "คิดอีกที 😜",
-        "แน่ใจหรอ",
-        "ปุ่มนี้มีบั๊กนะ",
-        "ลองกดอีกปุ่มไหม",
-        "ยอมได้แล้วว 555"
+        "ไม่เอาหรอก",
+        "แน่ใจน้าา 😜",
+        "พี่เลี้ยงจริงนะ!",
+        "ปุ่มนี้มีบั๊กอะ",
+        "ลองกดอีกปุ่มสิ 🥺",
+        "ยอมไปกับพี่เถอะ 555"
       ],
-      finalTitle: "เย้! น่ารักมากเลยย ✅",
-      finalSubtitle: "งั้นไปนอนได้ ฝันดีน้าา"
+      finalTitle: "เย้! จองคิววันเกิดเรียบร้อย ✅",
+      finalSubtitle: "แคปหน้าจอนี้ส่งให้พี่ในแชทได้เลยนะ ห้ามเบี้ยวเด็ดขาด!",
+      ticketGift: "พี่เลี้ยงของอร่อย 1 มื้อ 🍰",
+      ticketPerk: "ตามใจน้องปูน 1 วันเต็ม 💖",
+      compliments: [
+        "รุ่น 1998 นี่คัดมาแต่คนน่ารักใช่ไหมเนี่ย ✨",
+        "Lv. 28 แล้ว แต่ความน่ารักเหมือนโกงอายุมาก 💖",
+        "รอยยิ้มน้องปูนคือของขวัญที่ดีที่สุดของวันเลยนะ 😊",
+        "คุยกับน้องปูนแล้ววันธรรมดาก็พิเศษขึ้นทุกวันเลย 🌷",
+        "ขอจองตำแหน่งคนอวยพรวันเกิดน้องปูนทุกปีได้ไหม 😉",
+        "มีความสุขเยอะๆ นะครับ เหนื่อยเมื่อไหร่ทักหาพี่ได้เสมอ 🤍"
+      ]
     };
 
     // =========================================================
@@ -429,6 +698,7 @@ html, body {
     const phase1 = document.getElementById("phase-1");
     const phase2 = document.getElementById("phase-2");
     const phase3 = document.getElementById("phase-3");
+    const phase4 = document.getElementById("phase-4");
 
     const terminalWindow = document.getElementById("terminal-window");
     const terminalOutput = document.getElementById("terminal-output");
@@ -437,8 +707,22 @@ html, body {
     const progressBarFill = document.getElementById("progress-bar-fill");
     const asciiBar = document.getElementById("ascii-bar");
 
+    const cakeBadge = document.getElementById("cake-badge");
+    const cakeTitle = document.getElementById("cake-title");
+    const cakeSubtitle = document.getElementById("cake-subtitle");
+    const candleStatus = document.getElementById("candle-status");
+    const candlesLeftEl = document.getElementById("candles-left");
+    const btnBlowAll = document.getElementById("btn-blow-all");
+    const btnToLetter = document.getElementById("btn-to-letter");
+    const candleGroups = Array.from(document.querySelectorAll(".candle-group"));
+
+    const envelopeStage = document.getElementById("envelope-stage");
+    const envelopeBtn = document.getElementById("envelope-btn");
+    const letterStage = document.getElementById("letter-stage");
+
     const targetBadge = document.getElementById("target-badge");
-    const questionTitleEl = document.getElementById("question-title");
+    const wishTitleEl = document.getElementById("wish-title");
+    const wishMessageEl = document.getElementById("wish-message");
     const questionTextEl = document.getElementById("question-text");
     const buttonsContainer = document.getElementById("buttons-container");
     const btnYes = document.getElementById("btn-yes");
@@ -447,43 +731,147 @@ html, body {
     const finalTitleEl = document.getElementById("final-title");
     const finalSubtitleEl = document.getElementById("final-subtitle");
     const ticketGuestEl = document.getElementById("ticket-guest");
+    const ticketGiftEl = document.getElementById("ticket-gift");
+    const ticketPerkEl = document.getElementById("ticket-perk");
     const ticketTimeEl = document.getElementById("ticket-time");
+    const btnGacha = document.getElementById("btn-gacha");
+    const complimentBox = document.getElementById("compliment-box");
     const btnReplay = document.getElementById("btn-replay");
 
+    const btnMusic = document.getElementById("btn-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+
+    let candlesOut = [false, false, false];
     let noAttemptCount = 0;
     let lastEscapeTime = 0;
     let isTerminalRunning = false;
     let confettiAnimId = null;
+    let lastComplimentIdx = -1;
 
     const REACTION_EMOJIS = ["😜", "💨", "อิอิ", "ฮั่นแน่~", "กดไม่ทันหรอก!", "🥺", "✨"];
+    const CANDLE_WISHES = ["✨ ขอให้สมหวังนะ!", "💖 ขอให้ยิ้มเยอะๆ!", "🎉 สุขสันต์วันเกิด!"];
 
     // =========================================================
-    //  Initialize Text from CONFIG
+    //  Gentle Happy Birthday Music Box (Web Audio API)
+    // =========================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    // Happy Birthday melody (frequency in Hz, duration in beats)
+    const HBD_MELODY = [
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+      [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 1.5],
+      [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.2]
+    ];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime(freq, duration = 0.35, volume = 0.08) {
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playNextMelodyNote() {
+      if (!isMusicPlaying) return;
+      const [freq, beats] = HBD_MELODY[noteIndex % HBD_MELODY.length];
+      const ms = beats * 380;
+      playChime(freq, Math.min(ms / 1000 + 0.15, 0.9), 0.06);
+      noteIndex = (noteIndex + 1) % HBD_MELODY.length;
+      musicTimer = setTimeout(playNextMelodyNote, ms);
+    }
+
+    function startMusic() {
+      if (isMusicPlaying) return;
+      ensureAudioCtx();
+      isMusicPlaying = true;
+      musicIcon.textContent = "🔊";
+      musicLabel.textContent = "ปิดเพลง";
+      playNextMelodyNote();
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      if (musicTimer) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
+      }
+      musicIcon.textContent = "🎵";
+      musicLabel.textContent = "เปิดเพลง";
+    }
+
+    btnMusic.addEventListener("click", () => {
+      if (isMusicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // =========================================================
+    //  Apply CONFIG
     // =========================================================
     function applyConfig() {
-      targetBadge.textContent = `Target: ${CONFIG.targetName}`;
-      questionTitleEl.textContent = CONFIG.questionTitle;
+      cakeBadge.textContent = `${CONFIG.birthDate} • ${CONFIG.levelLabel}`;
+      targetBadge.textContent = `Happy 28th Birthday • ${CONFIG.targetName}`;
+      wishTitleEl.textContent = CONFIG.wishTitle;
+      wishMessageEl.textContent = CONFIG.wishMessage;
       questionTextEl.textContent = CONFIG.questionText;
       btnYes.textContent = CONFIG.yesText;
-      btnNo.textContent = CONFIG.noTexts[0] || "ไม่ไป";
+      btnNo.textContent = CONFIG.noTexts[0] || "ไม่เอาหรอก";
       finalTitleEl.textContent = CONFIG.finalTitle;
       finalSubtitleEl.textContent = CONFIG.finalSubtitle;
-      ticketGuestEl.textContent = CONFIG.targetName;
+      ticketGuestEl.textContent = `${CONFIG.targetName} (1998)`;
+      ticketGiftEl.textContent = CONFIG.ticketGift;
+      ticketPerkEl.textContent = CONFIG.ticketPerk;
+    }
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    function switchPhase(fromEl, toEl) {
+      fromEl.classList.remove("phase-visible");
+      fromEl.classList.add("phase-hidden");
+      toEl.classList.remove("phase-hidden");
+      toEl.classList.add("phase-visible");
+    }
+
+    function spawnReaction(x, y, text) {
+      const el = document.createElement("div");
+      el.className = "reaction-pop text-pink-500 drop-shadow-sm";
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1050);
     }
 
     // =========================================================
-    //  Utility: Sleep
-    // =========================================================
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-    // =========================================================
-    //  PHASE 1: Hacker Terminal Typewriter Sequence
+    //  PHASE 1: Terminal Sequence
     // =========================================================
     async function runTerminalPhase() {
       if (isTerminalRunning) return;
       isTerminalRunning = true;
 
-      // Reset Terminal UI
       terminalOutput.innerHTML = "";
       progressWrap.style.opacity = "0";
       progressBarFill.style.width = "0%";
@@ -491,15 +879,14 @@ html, body {
       asciiBar.textContent = "[--------------------]";
 
       const lines = [
-        { text: "> Connecting to Instagram_DM... OK", cls: "terminal-glow", speed: 24, pause: 320 },
-        { text: `> Identifying target: ${CONFIG.targetName}`, cls: "terminal-glow", speed: 28, pause: 360 },
-        { text: "> Scanning smile_level... 99.9%", cls: "terminal-glow", speed: 26, pause: 380 },
-        { text: "> Checking cuteness_index... [OVERFLOW]", cls: "terminal-warn", speed: 25, pause: 420 },
-        { text: "> WARNING: System cannot handle this level of cuteness!", cls: "terminal-err font-semibold", speed: 22, pause: 520 },
-        { text: "> Rebooting into Cute Mode...", cls: "text-pink-400 font-semibold", speed: 28, pause: 300 }
+        { text: "> Connecting to 12.12_Special_Server... OK", cls: "terminal-glow", speed: 22, pause: 260 },
+        { text: `> Identifying birthday_girl: ${CONFIG.targetName} (1998)`, cls: "terminal-glow", speed: 25, pause: 300 },
+        { text: `> Status: ${CONFIG.levelLabel} 🎂`, cls: "text-amber-300 font-semibold", speed: 26, pause: 340 },
+        { text: "> Checking cuteness_index... [OVERFLOW]", cls: "terminal-warn", speed: 23, pause: 360 },
+        { text: "> WARNING: พี่แพ้ความน่ารักนี้หนักมาก!", cls: "terminal-err font-semibold", speed: 22, pause: 450 },
+        { text: "> Opening Birthday Surprise Mode...", cls: "text-pink-400 font-semibold", speed: 24, pause: 260 }
       ];
 
-      // Create active blinking cursor
       const cursor = document.createElement("span");
       cursor.className = "cursor-blink";
 
@@ -516,26 +903,19 @@ html, body {
         await sleep(line.pause);
       }
 
-      // Show & Animate Progress Bar (0% -> 100%)
       progressWrap.style.opacity = "1";
       const totalSteps = 20;
       for (let step = 0; step <= totalSteps; step++) {
         const pct = Math.round((step / totalSteps) * 100);
         progressPercent.textContent = `${pct}%`;
         progressBarFill.style.width = `${pct}%`;
-
-        const filled = "#".repeat(step);
-        const empty = "-".repeat(totalSteps - step);
-        asciiBar.textContent = `[${filled}${empty}]`;
-
-        await sleep(55);
+        asciiBar.textContent = `[${"#".repeat(step)}${"-".repeat(totalSteps - step)}]`;
+        await sleep(48);
       }
 
-      await sleep(220);
-
-      // Brief Playful Glitch before transitioning to Phase 2
+      await sleep(200);
       terminalWindow.classList.add("glitch-active");
-      await sleep(460);
+      await sleep(440);
       terminalWindow.classList.remove("glitch-active");
 
       isTerminalRunning = false;
@@ -543,30 +923,22 @@ html, body {
     }
 
     // =========================================================
-    //  PHASE 2: Cute Pastel & Runaway Button Logic
+    //  PHASE 2: Interactive Birthday Cake
     // =========================================================
     function enterPhase2() {
-      // Switch theme to Pastel
       crtOverlay.style.opacity = "0";
       bodyEl.classList.add("pastel-mode");
       pastelBgLayer.style.opacity = "1";
+      btnMusic.classList.remove("hidden");
+      btnMusic.classList.add("inline-flex");
       initFloatingPastelBg();
-
-      // Swap Phases
-      phase1.classList.remove("phase-visible");
-      phase1.classList.add("phase-hidden");
-
-      phase2.classList.remove("phase-hidden");
-      phase2.classList.add("phase-visible");
+      switchPhase(phase1, phase2);
     }
 
-    // Create subtle floating hearts & sparkles in background
     function initFloatingPastelBg() {
       if (pastelBgLayer.children.length > 0) return;
-      const icons = ["💖", "✨", "🌸", "💕", "⭐", "🎀"];
-      const count = 14;
-
-      for (let i = 0; i < count; i++) {
+      const icons = ["💖", "✨", "🎂", "🌸", "⭐", "🎀", "🎈"];
+      for (let i = 0; i < 15; i++) {
         const el = document.createElement("div");
         el.className = "bg-float-item";
         el.textContent = icons[i % icons.length];
@@ -578,20 +950,76 @@ html, body {
       }
     }
 
-    // Spawn tiny floating reaction text/emoji where the user tried to tap
-    function spawnReaction(x, y) {
-      const el = document.createElement("div");
-      el.className = "reaction-pop text-pink-500 drop-shadow-sm";
-      el.textContent = REACTION_EMOJIS[noAttemptCount % REACTION_EMOJIS.length];
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 950);
+    function extinguishCandle(idx, clientX, clientY) {
+      if (candlesOut[idx]) return;
+      candlesOut[idx] = true;
+      candleGroups[idx].classList.add("candle-out");
+
+      // Play cute chime & start music on first candle tap
+      playChime(523.25 + idx * 110, 0.3, 0.08);
+      const blownCount = candlesOut.filter(Boolean).length;
+      if (blownCount === 1 && !isMusicPlaying) {
+        startMusic();
+      }
+
+      if (typeof clientX === "number" && typeof clientY === "number") {
+        spawnReaction(clientX, clientY, CANDLE_WISHES[blownCount - 1] || "✨");
+      }
+
+      const remaining = 3 - blownCount;
+      const counterSpan = document.getElementById("candles-left");
+      if (counterSpan) counterSpan.textContent = String(remaining);
+
+      if (remaining === 0) {
+        onAllCandlesOut();
+      }
     }
 
-    // Teleport the "No" button to a safe random position inside viewport
+    function onAllCandlesOut() {
+      cakeTitle.textContent = `Happy Birthday ${CONFIG.targetName}! 🎉`;
+      cakeSubtitle.textContent = "ขอให้คำอธิษฐานของน้องปูนเป็นจริงทุกข้อเลยนะครับ ✨";
+      candleStatus.textContent = "เย้! เป่าเทียนครบแล้ว 🎂💖";
+      btnBlowAll.classList.add("hidden");
+      btnToLetter.classList.remove("hidden");
+      startConfetti(48);
+    }
+
+    candleGroups.forEach((group) => {
+      const idx = Number(group.dataset.index);
+      group.addEventListener("click", (e) => {
+        extinguishCandle(idx, e.clientX, e.clientY);
+      });
+    });
+
+    btnBlowAll.addEventListener("click", (e) => {
+      const rect = btnBlowAll.getBoundingClientRect();
+      candleGroups.forEach((_, idx) => {
+        if (!candlesOut[idx]) {
+          extinguishCandle(idx, rect.left + rect.width / 2 + (idx - 1) * 40, rect.top - 30);
+        }
+      });
+    });
+
+    btnToLetter.addEventListener("click", () => {
+      stopConfetti();
+      switchPhase(phase2, phase3);
+    });
+
+    // =========================================================
+    //  PHASE 3: Envelope + Runaway No Button
+    // =========================================================
+    let envelopeOpened = false;
+    envelopeBtn.addEventListener("click", async () => {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      playChime(659.25, 0.35, 0.08);
+      envelopeBtn.classList.add("envelope-open");
+      await sleep(550);
+      envelopeStage.classList.add("hidden");
+      letterStage.classList.remove("hidden");
+    });
+
     function escapeNoButton(event) {
-      // Prevent double firing on mobile (touchstart + mouseenter/click)
       const now = Date.now();
       if (now - lastEscapeTime < 120) return;
       lastEscapeTime = now;
@@ -600,7 +1028,6 @@ html, body {
         event.preventDefault();
       }
 
-      // Get pointer position for reaction pop
       let popX = window.innerWidth / 2;
       let popY = window.innerHeight / 2;
       if (event) {
@@ -612,18 +1039,14 @@ html, body {
           popY = event.clientY;
         }
       }
-      spawnReaction(popX, popY);
+      spawnReaction(popX, popY, REACTION_EMOJIS[noAttemptCount % REACTION_EMOJIS.length]);
 
-      // Update attempt counter & cycle teasing text
       noAttemptCount++;
-      const nextTextIndex = noAttemptCount % CONFIG.noTexts.length;
-      btnNo.textContent = CONFIG.noTexts[nextTextIndex];
+      btnNo.textContent = CONFIG.noTexts[noAttemptCount % CONFIG.noTexts.length];
 
-      // Grow the "Yes" button slightly each time (capped at 1.45x)
-      const newScale = Math.min(1 + noAttemptCount * 0.08, 1.45);
+      const newScale = Math.min(1 + noAttemptCount * 0.08, 1.42);
       btnYes.style.transform = `scale(${newScale})`;
 
-      // Move button to body with fixed positioning so it can roam freely
       if (btnNo.parentElement !== document.body) {
         const rect = btnNo.getBoundingClientRect();
         btnNo.style.position = "fixed";
@@ -634,26 +1057,21 @@ html, body {
         document.body.appendChild(btnNo);
       }
 
-      // Measure button dimensions after text update
       const btnRect = btnNo.getBoundingClientRect();
       const btnW = btnRect.width || 120;
       const btnH = btnRect.height || 46;
-
-      // Safe viewport boundaries (padding so it never clips off-screen or hits top bar)
       const padX = 20;
-      const padTop = 70;
+      const padTop = 74;
       const padBottom = 36;
 
       const maxX = Math.max(padX, window.innerWidth - btnW - padX);
       const maxY = Math.max(padTop, window.innerHeight - btnH - padBottom);
 
-      // Pick a random position that is noticeably far from current position
       let targetX = padX + Math.random() * (maxX - padX);
       let targetY = padTop + Math.random() * (maxY - padTop);
 
       for (let attempt = 0; attempt < 6; attempt++) {
-        const dist = Math.hypot(targetX - btnRect.left, targetY - btnRect.top);
-        if (dist > 90) break;
+        if (Math.hypot(targetX - btnRect.left, targetY - btnRect.top) > 90) break;
         targetX = padX + Math.random() * (maxX - padX);
         targetY = padTop + Math.random() * (maxY - padTop);
       }
@@ -662,38 +1080,42 @@ html, body {
       btnNo.style.top = `${Math.round(targetY)}px`;
     }
 
-    // Bind both mobile touch and desktop hover/click
     btnNo.addEventListener("touchstart", escapeNoButton, { passive: false });
     btnNo.addEventListener("mouseenter", escapeNoButton);
     btnNo.addEventListener("click", escapeNoButton);
 
     // =========================================================
-    //  PHASE 3: Victory Celebration & Canvas Confetti
+    //  PHASE 4: Victory VIP Ticket & Compliment Gacha
     // =========================================================
-    function enterPhase3() {
-      // Hide runaway button if it's floating on body
+    function enterPhase4() {
       btnNo.style.display = "none";
-
-      // Update ticket timestamp
       const now = new Date();
       const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
       ticketTimeEl.textContent = `วันนี้ ${timeStr} น.`;
 
-      // Swap Phases
-      phase2.classList.remove("phase-visible");
-      phase2.classList.add("phase-hidden");
-
-      phase3.classList.remove("phase-hidden");
-      phase3.classList.add("phase-visible");
-
-      // Launch Confetti & Hearts
-      startConfetti();
+      playChime(783.99, 0.45, 0.09);
+      switchPhase(phase3, phase4);
+      startConfetti(90);
     }
 
-    btnYes.addEventListener("click", enterPhase3);
+    btnYes.addEventListener("click", enterPhase4);
+
+    btnGacha.addEventListener("click", () => {
+      let idx = Math.floor(Math.random() * CONFIG.compliments.length);
+      if (CONFIG.compliments.length > 1 && idx === lastComplimentIdx) {
+        idx = (idx + 1) % CONFIG.compliments.length;
+      }
+      lastComplimentIdx = idx;
+      playChime(587.33 + idx * 35, 0.25, 0.07);
+
+      complimentBox.classList.remove("hidden", "compliment-pop");
+      void complimentBox.offsetWidth;
+      complimentBox.textContent = `“${CONFIG.compliments[idx]}”`;
+      complimentBox.classList.add("compliment-pop");
+    });
 
     // =========================================================
-    //  HTML5 Canvas Confetti & Floating Hearts Engine
+    //  HTML5 Canvas Confetti & Hearts
     // =========================================================
     let particles = [];
     const CONFETTI_COLORS = ["#f472b6", "#fb7185", "#fbbf24", "#a78bfa", "#34d399", "#60a5fa"];
@@ -702,19 +1124,17 @@ html, body {
       confettiCanvas.width = window.innerWidth;
       confettiCanvas.height = window.innerHeight;
     }
-
     window.addEventListener("resize", resizeConfettiCanvas);
 
-    function createParticles() {
+    function createParticles(count = 85) {
       particles = [];
-      const count = 85;
       for (let i = 0; i < count; i++) {
-        const isHeart = Math.random() < 0.35;
+        const isHeart = Math.random() < 0.38;
         particles.push({
           x: Math.random() * confettiCanvas.width,
           y: Math.random() * -confettiCanvas.height * 0.8 - 20,
-          vx: (Math.random() - 0.5) * 3.2,
-          vy: Math.random() * 2.8 + 2.2,
+          vx: (Math.random() - 0.5) * 3.0,
+          vy: Math.random() * 2.6 + 2.0,
           size: isHeart ? Math.random() * 8 + 10 : Math.random() * 6 + 5,
           color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
           rotation: Math.random() * 360,
@@ -740,22 +1160,19 @@ html, body {
       ctx.restore();
     }
 
-    function startConfetti() {
+    function startConfetti(count = 85) {
       confettiCanvas.classList.remove("hidden");
       resizeConfettiCanvas();
-      createParticles();
-
+      createParticles(count);
       const ctx = confettiCanvas.getContext("2d");
 
       function animate() {
         ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
           p.rotation += p.rotSpeed;
 
-          // Wrap around smoothly
           if (p.y > confettiCanvas.height + 24) {
             p.y = -20;
             p.x = Math.random() * confettiCanvas.width;
@@ -772,7 +1189,6 @@ html, body {
           }
           ctx.restore();
         }
-
         confettiAnimId = requestAnimationFrame(animate);
       }
 
@@ -793,11 +1209,26 @@ html, body {
     // =========================================================
     function resetAll() {
       stopConfetti();
+      stopMusic();
 
-      // Reset Phase 2 buttons back to original state
+      // Reset Phase 2 (Cake)
+      candlesOut = [false, false, false];
+      candleGroups.forEach((g) => g.classList.remove("candle-out"));
+      cakeTitle.textContent = "เป่าเทียนวันเกิดกัน! 🎂";
+      cakeSubtitle.textContent = "อธิษฐานในใจ แล้วแตะที่เปลวเทียนให้ดับครบ 3 เล่มนะครับ";
+      candleStatus.innerHTML = 'เหลือเทียนอีก <span id="candles-left">3</span> เล่ม 🕯️';
+      btnBlowAll.classList.remove("hidden");
+      btnToLetter.classList.add("hidden");
+
+      // Reset Phase 3 (Envelope & Buttons)
+      envelopeOpened = false;
+      envelopeBtn.classList.remove("envelope-open");
+      envelopeStage.classList.remove("hidden");
+      letterStage.classList.add("hidden");
+
       noAttemptCount = 0;
       btnYes.style.transform = "scale(1)";
-      btnNo.textContent = CONFIG.noTexts[0] || "ไม่ไป";
+      btnNo.textContent = CONFIG.noTexts[0] || "ไม่เอาหรอก";
       btnNo.style.display = "";
       btnNo.style.position = "";
       btnNo.style.left = "";
@@ -808,33 +1239,37 @@ html, body {
         buttonsContainer.appendChild(btnNo);
       }
 
-      // Reset Theme back to Dark Hacker Mode
+      // Reset Phase 4
+      complimentBox.classList.add("hidden");
+      complimentBox.textContent = "";
+
+      // Reset Theme back to Terminal
       bodyEl.classList.remove("pastel-mode");
       crtOverlay.style.opacity = "0.55";
       pastelBgLayer.style.opacity = "0";
+      btnMusic.classList.add("hidden");
+      btnMusic.classList.remove("inline-flex");
 
-      // Swap Phases back to Phase 1
-      phase3.classList.remove("phase-visible");
-      phase3.classList.add("phase-hidden");
       phase2.classList.remove("phase-visible");
       phase2.classList.add("phase-hidden");
+      phase3.classList.remove("phase-visible");
+      phase3.classList.add("phase-hidden");
+      phase4.classList.remove("phase-visible");
+      phase4.classList.add("phase-hidden");
 
       phase1.classList.remove("phase-hidden");
       phase1.classList.add("phase-visible");
 
-      // Re-run Terminal animation
-      setTimeout(runTerminalPhase, 250);
+      runTerminalPhase();
     }
 
     btnReplay.addEventListener("click", resetAll);
 
     // =========================================================
-    //  Boot on Window Load
+    //  Boot
     // =========================================================
-    window.addEventListener("load", () => {
-      applyConfig();
-      runTerminalPhase();
-    });
+    applyConfig();
+    runTerminalPhase();
   </script>
 </body>
 </html>
