@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>12 Dec — Happy 28th Birthday น้องปูน 🎂✨</title>
+  <title>วันนี้เป็นวันอะไรน้าาา 🎂✨</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,7 @@
       z-index: 0;
     }
 
-    /* Floating Wish Lanterns Layer (Center Screen) */
+    /* Floating Wish Lanterns Layer */
     #lantern-layer {
       position: fixed;
       inset: 0;
@@ -51,35 +51,63 @@
       z-index: 30;
     }
 
-    .wish-lantern {
+    /* Main Lantern (Center Screen - Prominent) */
+    .wish-lantern-main {
       position: absolute;
-      bottom: -140px;
+      bottom: -150px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: lanternCenterFloat 11s ease-out forwards;
-      filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.65));
+      z-index: 35;
+      animation: lanternMainFloat 9.5s ease-in-out forwards;
+      filter: drop-shadow(0 0 26px rgba(251, 191, 36, 0.85));
     }
 
-    @keyframes lanternCenterFloat {
+    @keyframes lanternMainFloat {
       0% {
-        transform: translate(-50%, 0) scale(0.85);
+        transform: translate(-50%, 0) scale(0.9);
         opacity: 0;
       }
       10% {
         opacity: 1;
       }
-      45% {
-        transform: translate(calc(-50% + 10px), -50vh) scale(1.02);
-        opacity: 0.98;
+      50% {
+        transform: translate(calc(-50% + 8px), -55vh) scale(1.04);
+        opacity: 1;
       }
-      85% {
-        opacity: 0.85;
+      90% {
+        opacity: 0.9;
       }
       100% {
-        transform: translate(calc(-50% - 8px), -122vh) scale(0.78);
+        transform: translate(calc(-50% - 6px), -130vh) scale(0.82);
+        opacity: 0;
+      }
+    }
+
+    /* Companion Background Lanterns (Smaller & Softer) */
+    .wish-lantern-bg {
+      position: absolute;
+      bottom: -110px;
+      z-index: 25;
+      animation: lanternBgFloat linear forwards;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.35));
+    }
+
+    @keyframes lanternBgFloat {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.75);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-125vh) translateX(14px) scale(0.6);
         opacity: 0;
       }
     }
@@ -95,7 +123,7 @@
 
     /* Stage Transitions */
     .stage {
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .stage-hidden {
       opacity: 0;
@@ -112,7 +140,32 @@
       visibility: visible;
     }
 
-    /* Gift Box Float & Lid Open */
+    /* Archway Enter Arrow Pulse */
+    .arrow-walk {
+      animation: arrowWalk 1.4s ease-in-out infinite;
+    }
+    @keyframes arrowWalk {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(-7px); opacity: 1; }
+    }
+
+    .arch-btn {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .arch-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Music Interlude Floating Notes */
+    .music-note-float {
+      animation: noteFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { transform: translateY(-12px) scale(1.12); opacity: 1; }
+    }
+
+    /* Gift Box Float & Lid Open (Stage 5) */
     .gift-float {
       animation: giftFloat 2.8s ease-in-out infinite;
     }
@@ -214,22 +267,6 @@
       transition: opacity 0.65s ease;
     }
 
-    /* Stage 4: Gift Cards */
-    .gift-option-card {
-      background: linear-gradient(145deg, rgba(244, 114, 182, 0.18), rgba(167, 139, 250, 0.14));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-      cursor: pointer;
-    }
-    .gift-option-card:active {
-      transform: scale(0.96);
-    }
-    .gift-option-card.selected {
-      background: linear-gradient(145deg, rgba(244, 114, 182, 0.35), rgba(251, 191, 36, 0.25));
-      border-color: #f9a8d4;
-      box-shadow: 0 0 22px rgba(244, 114, 182, 0.35);
-    }
-
     .btn-touch { touch-action: manipulation; }
   </style>
 </head>
@@ -242,61 +279,97 @@
   <div id="lantern-layer"></div>
 
   <!-- =========================================================
-       STAGE 1: INTRO & GIFT BOX
+       STAGE 1: INTRO WITH COLORFUL CUTE ARCHWAY
   ========================================================= -->
   <section id="stage-1" class="stage stage-visible z-20 w-full max-w-sm text-center">
     <div class="night-glass rounded-3xl p-7">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-300/30 text-pink-200 text-[11px] font-medium mb-4">
-        <span>✨</span>
-        <span>12 Dec 1998 - 12 Dec 2026 • ปีที่ 28 Unlocked</span>
-      </div>
-
-      <h1 class="text-2xl font-bold text-white mb-2 leading-snug">
-        วันนี้เป็นวันพิเศษของ<br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-200 to-amber-200">น้องปูน</span> 🌙
+      <h1 class="text-2xl sm:text-[26px] font-bold text-white mb-2 leading-snug">
+        วันนี้เป็นวันอะไรน้าาา
       </h1>
-      <p class="text-xs sm:text-sm text-indigo-200/90 mb-6 leading-relaxed">
-        พี่มีอะไรเล็กๆน้อยๆเตรียมมาให้หนูนะ
+      <p class="text-xs sm:text-sm text-indigo-200/90 mb-5 leading-relaxed">
+        พี่เตรียมอะไรเล็กๆน้อยๆมาให้หนูนะ
       </p>
 
-      <!-- Interactive Cute Gift Box SVG -->
-      <div id="gift-box-btn" class="gift-float flex justify-center my-3 cursor-pointer select-none">
-        <svg viewBox="0 0 180 170" class="w-40 h-40 drop-shadow-[0_14px_28px_rgba(244,114,182,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="90" cy="95" r="64" fill="#F472B6" opacity="0.16" />
-          <rect x="34" y="74" width="112" height="76" rx="14" fill="#FFF1F2" stroke="#F472B6" stroke-width="3" />
-          <rect x="80" y="74" width="20" height="76" fill="#FB7185" />
-          <g class="gift-lid">
-            <rect x="26" y="54" width="128" height="24" rx="10" fill="#FFE4E6" stroke="#F472B6" stroke-width="3" />
-            <rect x="80" y="54" width="20" height="24" fill="#FB7185" />
-            <path d="M90 54 C70 30, 44 38, 56 54 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2" />
-            <path d="M90 54 C110 30, 136 38, 124 54 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2" />
-            <circle cx="90" cy="52" r="7" fill="#FBBF24" />
+      <!-- Cute Colorful Archway Entrance with Walking-In Arrow -->
+      <div id="archway-btn" class="arch-btn flex justify-center my-2 cursor-pointer select-none" role="button" aria-label="เข้าสู่หน้าถัดไป">
+        <svg viewBox="0 0 220 215" class="w-56 h-52 drop-shadow-[0_14px_30px_rgba(244,114,182,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="archRainbow1" x1="30" y1="20" x2="190" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F472B6" />
+              <stop offset="35%" stop-color="#FBBF24" />
+              <stop offset="70%" stop-color="#34D399" />
+              <stop offset="100%" stop-color="#A78BFA" />
+            </linearGradient>
+            <linearGradient id="archInnerGlow" x1="110" y1="45" x2="110" y2="185" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.38" />
+              <stop offset="60%" stop-color="#F472B6" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#C084FC" stop-opacity="0.1" />
+            </linearGradient>
+            <linearGradient id="pathGrad" x1="110" y1="125" x2="110" y2="205" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#FBCFE8" stop-opacity="0.7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Warm Portal Glow Inside Arch -->
+          <path d="M52 178 L52 104 C52 62 78 36 110 36 C142 36 168 62 168 104 L168 178 Z" fill="url(#archInnerGlow)" />
+
+          <!-- Outer Colorful Rainbow Arch -->
+          <path d="M36 178 L36 104 C36 53 69 20 110 20 C151 20 184 53 184 104 L184 178" stroke="url(#archRainbow1)" stroke-width="18" stroke-linecap="round" />
+
+          <!-- Inner Pastel Trim -->
+          <path d="M50 178 L50 104 C50 61 77 34 110 34 C143 34 170 61 170 104 L170 178" stroke="#FFF1F2" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8" />
+
+          <!-- Cute Fairy Lights / Flowers along the Arch -->
+          <circle cx="44" cy="112" r="5" fill="#FDE047" />
+          <circle cx="58" cy="64" r="5.5" fill="#F9A8D4" />
+          <circle cx="88" cy="30" r="5" fill="#7DD3FC" />
+          <circle cx="110" cy="22" r="6" fill="#FDE047" />
+          <circle cx="132" cy="30" r="5" fill="#F9A8D4" />
+          <circle cx="162" cy="64" r="5.5" fill="#6EE7B7" />
+          <circle cx="176" cy="112" r="5" fill="#FDE047" />
+
+          <!-- Cute Mini Hearts & Sparkles -->
+          <circle cx="24" cy="52" r="3" fill="#FDE047" />
+          <circle cx="196" cy="48" r="2.8" fill="#F9A8D4" />
+          <circle cx="198" cy="134" r="2.5" fill="#7DD3FC" />
+
+          <!-- Cozy Walkway Path leading into the Arch -->
+          <path d="M84 134 L136 134 L164 202 L56 202 Z" fill="url(#pathGrad)" />
+          <!-- Stepping Stones -->
+          <ellipse cx="110" cy="188" rx="22" ry="6" fill="#FFFFFF" opacity="0.6" />
+          <ellipse cx="110" cy="168" rx="16" ry="4.5" fill="#FFFFFF" opacity="0.55" />
+
+          <!-- Animated Forward Arrow pointing into the Archway -->
+          <g class="arrow-walk">
+            <circle cx="110" cy="108" r="21" fill="#FFFFFF" opacity="0.22" />
+            <path d="M110 120 L110 96 M110 96 L100 106 M110 96 L120 106" stroke="#FEF08A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
           </g>
-          <circle cx="28" cy="34" r="3" fill="#FDE047" />
-          <circle cx="152" cy="40" r="2.5" fill="#F9A8D4" />
-          <circle cx="158" cy="116" r="2" fill="#FDE047" />
         </svg>
       </div>
+    </div>
+  </section>
 
-      <p class="text-xs text-amber-200/95 font-medium animate-pulse mt-2">
-        🎁 แตะที่กล่องของขวัญเบาๆน้า
+  <!-- =========================================================
+       INTERLUDE: 3-SECOND MUSIC INTRO BEFORE CAKE APPEARS
+  ========================================================= -->
+  <section id="stage-interlude" class="stage stage-hidden z-20 w-full max-w-sm text-center">
+    <div class="flex flex-col items-center justify-center py-12">
+      <div class="music-note-float text-5xl mb-3">🎵✨</div>
+      <p class="text-sm text-pink-200/85 tracking-wide animate-pulse">
+        เปิดเสียงด้วยน้าา...
       </p>
     </div>
   </section>
 
   <!-- =========================================================
-       STAGE 2: BLOW THE CANDLES (TAP EACH CANDLE ONE BY ONE)
+       STAGE 2: BLOW THE CANDLES (NO TOP PILL, TAP ONE BY ONE)
   ========================================================= -->
   <section id="stage-2" class="stage stage-hidden z-20 w-full max-w-sm text-center">
     <div class="night-glass rounded-3xl p-6 relative overflow-hidden">
       <div id="cake-glow" class="candle-glow-backdrop"></div>
 
       <div class="relative z-10">
-        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-3">
-          <span>🎂</span>
-          <span>Make a wish to น้องปูน</span>
-        </div>
-
         <h2 id="cake-title" class="text-xl sm:text-2xl font-bold text-white mb-1.5">
           หลับตาอธิษฐาน แล้วเป่าเทียนนะ
         </h2>
@@ -400,7 +473,7 @@
   </section>
 
   <!-- =========================================================
-       STAGE 3: CLEAN SCRATCH CARD ONLY
+       STAGE 3: CLEAN SCRATCH CARD -> BUTTON TO LANTERN
   ========================================================= -->
   <section id="stage-3" class="stage stage-hidden z-20 w-full max-w-sm text-center">
     <div class="night-glass rounded-3xl p-6">
@@ -417,96 +490,20 @@
       </p>
 
       <button
-        id="btn-to-gifts"
-        type="button"
-        class="btn-touch hidden w-full mt-4 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-400 to-amber-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-500/30 active:scale-95 transition-all cursor-pointer"
-      >
-        กดเพื่อรับของขวัญ 🎁
-      </button>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       STAGE 4: PICK 1 OF 3 GIFTS + QR CODE VOUCHER + SAVE IMAGE
-  ========================================================= -->
-  <section id="stage-4" class="stage stage-hidden z-20 w-full max-w-sm text-center">
-    <div class="night-glass rounded-3xl p-6">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-300/30 text-pink-200 text-xs font-medium mb-3">
-        <span>🎁</span>
-        <span>Birthday Gift for น้องปูน</span>
-      </div>
-
-      <h2 class="text-xl font-bold text-white mb-1">
-        เลือกของขวัญได้เลยน้า
-      </h2>
-      <p class="text-xs text-indigo-200/80 mb-5">
-        แตะเลือกของที่อยากกิน แล้วเซฟ QR เก็บไว้สแกนได้เลย!
-      </p>
-
-      <!-- 3 Gift Options -->
-      <div class="grid grid-cols-3 gap-2.5 mb-5">
-        <button type="button" class="gift-option-card btn-touch rounded-2xl p-3 flex flex-col items-center justify-center" data-gift-id="swensens">
-          <span class="text-3xl mb-1.5">🍨</span>
-          <span class="text-xs font-semibold text-white">Swensen's</span>
-          <span class="text-[10px] text-pink-200/80 mt-0.5">ไอศกรีม</span>
-        </button>
-
-        <button type="button" class="gift-option-card btn-touch rounded-2xl p-3 flex flex-col items-center justify-center" data-gift-id="mcdonalds">
-          <span class="text-3xl mb-1.5">🍔</span>
-          <span class="text-xs font-semibold text-white">McDonald's</span>
-          <span class="text-[10px] text-pink-200/80 mt-0.5">เฟรนช์ฟรายส์/เบอร์เกอร์</span>
-        </button>
-
-        <button type="button" class="gift-option-card btn-touch rounded-2xl p-3 flex flex-col items-center justify-center" data-gift-id="kfc">
-          <span class="text-3xl mb-1.5">🍗</span>
-          <span class="text-xs font-semibold text-white">KFC</span>
-          <span class="text-[10px] text-pink-200/80 mt-0.5">ไก่ทอดกรอบๆ</span>
-        </button>
-      </div>
-
-      <!-- Revealed Voucher & QR Panel -->
-      <div id="qr-voucher-panel" class="hidden rounded-2xl bg-white text-slate-800 p-4 mb-4 shadow-xl">
-        <div class="flex items-center justify-between border-b border-pink-100 pb-2 mb-3">
-          <span id="voucher-brand" class="text-sm font-bold text-pink-600">🍨 Swensen's</span>
-          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">HBD GIFT</span>
-        </div>
-
-        <p id="voucher-desc" class="text-xs text-slate-600 mb-3">
-          คูปองของขวัญวันเกิดให้น้องปูน 🎂
-        </p>
-
-        <!-- Rendered QR Voucher Image Preview -->
-        <div class="flex justify-center mb-3">
-          <img id="qr-preview-img" alt="Gift QR Code" class="w-44 h-44 rounded-xl border-2 border-pink-100 shadow-sm object-contain bg-white" />
-        </div>
-
-        <button
-          id="btn-save-qr"
-          type="button"
-          class="btn-touch w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold text-xs sm:text-sm shadow-md active:scale-95 transition-all cursor-pointer"
-        >
-          💾 เซฟรูป QR เก็บไว้
-        </button>
-        <p id="save-qr-status" class="text-[11px] text-slate-400 mt-1.5">
-          (บน iPhone สามารถกดค้างที่รูป QR เพื่อบันทึกรูปภาพได้ด้วยนะ)
-        </p>
-      </div>
-
-      <button
         id="btn-to-lantern"
         type="button"
-        class="btn-touch w-full px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-amber-200 font-semibold text-sm shadow-lg active:scale-95 transition-all cursor-pointer"
+        class="btn-touch hidden w-full mt-4 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-400 text-slate-900 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
       >
-        ไปปล่อยโคมขอพรกันต่อ 🏮✨
+        ปล่อยโคมกันสักหน่อยไหม 🏮
       </button>
     </div>
   </section>
 
   <!-- =========================================================
-       STAGE 5: DEDICATED WISH LANTERN PAGE (CENTER FLOAT)
+       STAGE 4: SINGLE WISH LANTERN + COMPANION LANTERNS -> AUTO STAGE 5
   ========================================================= -->
-  <section id="stage-5" class="stage stage-hidden z-20 w-full max-w-sm text-center">
-    <div class="night-glass rounded-3xl p-6">
+  <section id="stage-4" class="stage stage-hidden z-20 w-full max-w-sm text-center">
+    <div id="lantern-card" class="night-glass rounded-3xl p-6 transition-opacity duration-700">
       <div class="text-4xl mb-2">🏮✨</div>
       <h2 class="text-xl font-bold text-white mb-1.5">
         ปล่อยโคมอธิษฐานขึ้นฟ้า
@@ -532,22 +529,56 @@
           ปล่อยโคมขึ้นฟ้า 🏮✨
         </button>
       </div>
-
-      <p id="lantern-count-note" class="text-[11px] text-amber-200/80 mt-3 min-h-[18px]"></p>
-
-      <button
-        id="btn-replay"
-        type="button"
-        class="btn-touch mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs text-indigo-200 cursor-pointer transition-colors"
-      >
-        <span>🕯️</span>
-        <span>กลับไปเป่าเค้กอีกรอบ</span>
-      </button>
     </div>
   </section>
 
-  <!-- Hidden Canvas for Generating Downloadable QR Voucher Image -->
-  <canvas id="voucher-export-canvas" width="600" height="760" class="hidden"></canvas>
+  <!-- =========================================================
+       STAGE 5: LONE GIFT BOX -> OPEN TO LINE QR + ADD LINE BUTTON
+  ========================================================= -->
+  <section id="stage-5" class="stage stage-hidden z-20 w-full max-w-sm text-center">
+    <!-- 5A: Lone Gift Box -->
+    <div id="final-gift-wrap" class="flex flex-col items-center justify-center py-8">
+      <div id="final-gift-btn" class="gift-float cursor-pointer select-none" role="button" aria-label="เปิดกล่องของขวัญ">
+        <svg viewBox="0 0 180 170" class="w-48 h-48 drop-shadow-[0_18px_36px_rgba(244,114,182,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="95" r="68" fill="#F472B6" opacity="0.2" />
+          <rect x="34" y="74" width="112" height="76" rx="14" fill="#FFF1F2" stroke="#F472B6" stroke-width="3" />
+          <rect x="80" y="74" width="20" height="76" fill="#FB7185" />
+          <g class="gift-lid">
+            <rect x="26" y="54" width="128" height="24" rx="10" fill="#FFE4E6" stroke="#F472B6" stroke-width="3" />
+            <rect x="80" y="54" width="20" height="24" fill="#FB7185" />
+            <path d="M90 54 C70 30, 44 38, 56 54 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2" />
+            <path d="M90 54 C110 30, 136 38, 124 54 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2" />
+            <circle cx="90" cy="52" r="7" fill="#FBBF24" />
+          </g>
+          <circle cx="26" cy="32" r="3" fill="#FDE047" />
+          <circle cx="154" cy="38" r="2.8" fill="#F9A8D4" />
+          <circle cx="160" cy="118" r="2.2" fill="#FDE047" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 5B: Revealed LINE QR + Add LINE Button -->
+    <div id="final-line-card" class="hidden night-glass rounded-3xl p-6 text-center">
+      <div class="bg-white rounded-2xl p-4 inline-block shadow-lg mb-4">
+        <img id="line-qr-img" alt="LINE QR Code" class="w-48 h-48 object-contain rounded-xl" />
+      </div>
+
+      <p class="text-xs sm:text-sm text-pink-100/95 mb-4 leading-relaxed">
+        แอดไลน์มานะ พี่มีของขวัญเล็กๆน้อยๆจะให้ 🎁
+      </p>
+
+      <a
+        id="btn-add-line"
+        href="https://line.me/ti/p/~YOUR_LINE_ID"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-touch inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/30 active:scale-95 transition-all"
+      >
+        <span>💬</span>
+        <span>แอดไลน์พี่เลย</span>
+      </a>
+    </div>
+  </section>
 
   <!-- =========================================================
        MAIN SCRIPT
@@ -555,34 +586,15 @@
   <script>
     /**
      * =========================================================
-     *  GIFT VOUCHER CONFIG
-     *  ถ้ามีรูป QR Code จริง (เช่นจาก LINE Gift / Lazada / Shopee)
-     *  ใส่ path รูปใน qrImageUrl ได้เลย เช่น "qr-swensens.png"
-     *  ถ้าเว้นว่าง "" ระบบจะสร้างภาพ QR ตัวอย่างให้ก่อนครับ
+     *  LINE CONFIG: ใส่ลิงก์แอดไลน์ หรือ รูป QR LINE ของคุณตรงนี้ครับ
+     *  - lineAddUrl: เช่น "https://line.me/ti/p/~your_line_id" หรือลิงก์จากปุ่ม Share ใน LINE
+     *  - lineQrImageUrl: ถ้านำไฟล์รูป QR มาใส่ในโฟลเดอร์ ให้ใส่ชื่อไฟล์ เช่น "line-qr.png"
+     *    (ถ้าเว้นว่าง "" ระบบจะสร้าง QR จาก lineAddUrl ให้อัตโนมัติ!)
      * =========================================================
      */
-    const GIFTS = {
-      swensens: {
-        brand: "🍨 Swensen's",
-        title: "Swensen's Ice Cream Voucher",
-        desc: "คูปองไอศกรีมวันเกิดให้น้องปูน 🍨💖",
-        codeText: "HBD-POON-SWENSENS-28",
-        qrImageUrl: "" // ใส่ชื่อไฟล์รูป QR จริงตรงนี้ได้เลย
-      },
-      mcdonalds: {
-        brand: "🍔 McDonald's",
-        title: "McDonald's Birthday Treat",
-        desc: "คูปอง McDonald's ให้น้องปูนเลือกกินได้เลย 🍔🍟",
-        codeText: "HBD-POON-MCDONALDS-28",
-        qrImageUrl: "" // ใส่ชื่อไฟล์รูป QR จริงตรงนี้ได้เลย
-      },
-      kfc: {
-        brand: "🍗 KFC",
-        title: "KFC Crispy Birthday Gift",
-        desc: "คูปองไก่ทอด KFC ให้น้องปูนอร่อยๆ น้า 🍗✨",
-        codeText: "HBD-POON-KFC-28",
-        qrImageUrl: "" // ใส่ชื่อไฟล์รูป QR จริงตรงนี้ได้เลย
-      }
+    const LINE_CONFIG = {
+      lineAddUrl: "https://line.me/ti/p/~YOUR_LINE_ID",
+      lineQrImageUrl: ""
     };
 
     // =========================================================
@@ -703,7 +715,7 @@
     animateSky();
 
     // =========================================================
-    //  2. GENTLE MUSIC BOX (Auto-starts softly on gift open)
+    //  2. GENTLE MUSIC BOX
     // =========================================================
     let audioCtx = null;
     let isMusicPlaying = false;
@@ -746,7 +758,7 @@
       if (!isMusicPlaying) return;
       const [freq, beats] = HBD_MELODY[noteIndex % HBD_MELODY.length];
       const ms = beats * 390;
-      playChime(freq, Math.min(ms / 1000 + 0.18, 0.9), 0.045);
+      playChime(freq, Math.min(ms / 1000 + 0.18, 0.9), 0.048);
       noteIndex = (noteIndex + 1) % HBD_MELODY.length;
       musicTimer = setTimeout(playNextNote, ms);
     }
@@ -762,6 +774,7 @@
     //  3. STAGE NAVIGATION & TOAST
     // =========================================================
     const stage1 = document.getElementById("stage-1");
+    const stageInterlude = document.getElementById("stage-interlude");
     const stage2 = document.getElementById("stage-2");
     const stage3 = document.getElementById("stage-3");
     const stage4 = document.getElementById("stage-4");
@@ -786,22 +799,26 @@
     }
 
     // =========================================================
-    //  4. STAGE 1: OPEN GIFT BOX
+    //  4. STAGE 1 -> 3-SECOND MUSIC INTRO -> STAGE 2 (CAKE)
     // =========================================================
-    const giftBoxBtn = document.getElementById("gift-box-btn");
-    let giftOpened = false;
+    const archwayBtn = document.getElementById("archway-btn");
+    let enteredArch = false;
 
-    giftBoxBtn.addEventListener("click", () => {
-      if (giftOpened) return;
-      giftOpened = true;
-      giftBoxBtn.classList.add("gift-opened");
+    archwayBtn.addEventListener("click", () => {
+      if (enteredArch) return;
+      enteredArch = true;
       startMusic();
-      spawnFirework(window.innerWidth / 2, window.innerHeight * 0.42);
-      setTimeout(() => switchStage(stage1, stage2), 620);
+      spawnFirework(window.innerWidth / 2, window.innerHeight * 0.4);
+      switchStage(stage1, stageInterlude);
+
+      // Play music for 3 seconds before revealing the cake
+      setTimeout(() => {
+        switchStage(stageInterlude, stage2);
+      }, 3000);
     });
 
     // =========================================================
-    //  5. STAGE 2: BLOW CANDLES (TAP ONE BY ONE ONLY)
+    //  5. STAGE 2: BLOW CANDLES ONE BY ONE
     // =========================================================
     const candleGroups = Array.from(document.querySelectorAll(".candle-group"));
     const cakeTitle = document.getElementById("cake-title");
@@ -831,7 +848,7 @@
 
       if (left === 0) {
         document.body.classList.add("dawn-mode");
-        cakeTitle.textContent = "Happy 28th Birthday น้องปูน! 🎉";
+        cakeTitle.textContent = "Happy Birthday ครับ น้องปูนนน! 🎉";
         cakeSubtitle.textContent = "ขอให้คำอธิษฐานของน้องปูนเป็นจริงทุกข้อเลยยยย ✨";
         candleStatus.textContent = "เย้! เป่าเทียนครบแล้ว 🎂💖";
         btnToScratch.classList.remove("hidden");
@@ -850,11 +867,11 @@
     });
 
     // =========================================================
-    //  6. STAGE 3: SCRATCH CARD -> REVEAL GIFT BUTTON
+    //  6. STAGE 3: SCRATCH CARD -> BUTTON TO LANTERN
     // =========================================================
     const scratchCanvas = document.getElementById("scratch-canvas");
     const scratchHint = document.getElementById("scratch-hint");
-    const btnToGifts = document.getElementById("btn-to-gifts");
+    const btnToLantern = document.getElementById("btn-to-lantern");
     let scratchReady = false;
     let isDrawing = false;
     let scratchCleared = false;
@@ -874,7 +891,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // Subtle decorative sparkle dots on foil
       ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
       for (let i = 0; i < 24; i++) {
         ctx.beginPath();
@@ -892,8 +908,8 @@
       scratchCanvas.style.pointerEvents = "auto";
       scratchCleared = false;
       scratchReady = true;
-      scratchHint.textContent = "ค่อยๆขูดน้าา ✨";
-      btnToGifts.classList.add("hidden");
+      scratchHint.classList.remove("hidden");
+      btnToLantern.classList.add("hidden");
     }
 
     function scratchAt(clientX, clientY) {
@@ -925,9 +941,8 @@
         scratchCleared = true;
         scratchCanvas.style.opacity = "0";
         scratchCanvas.style.pointerEvents = "none";
-        scratchHint.textContent = "💖 อ่านจบแล้ว ไปรับของขวัญกันต่อเลย!";
-        scratchHint.classList.remove("animate-pulse");
-        btnToGifts.classList.remove("hidden");
+        scratchHint.classList.add("hidden");
+        btnToLantern.classList.remove("hidden");
         playChime(783.99, 0.45, 0.08);
       }
     }
@@ -943,201 +958,71 @@
       isDrawing = false;
     });
 
-    btnToGifts.addEventListener("click", () => {
+    btnToLantern.addEventListener("click", () => {
       switchStage(stage3, stage4);
     });
 
     // =========================================================
-    //  7. STAGE 4: 3 GIFTS + QR VOUCHER GENERATOR + SAVE IMAGE
-    // =========================================================
-    const giftOptionCards = document.querySelectorAll(".gift-option-card");
-    const qrVoucherPanel = document.getElementById("qr-voucher-panel");
-    const voucherBrandEl = document.getElementById("voucher-brand");
-    const voucherDescEl = document.getElementById("voucher-desc");
-    const qrPreviewImg = document.getElementById("qr-preview-img");
-    const btnSaveQr = document.getElementById("btn-save-qr");
-    const saveQrStatus = document.getElementById("save-qr-status");
-    const exportCanvas = document.getElementById("voucher-export-canvas");
-    const btnToLantern = document.getElementById("btn-to-lantern");
-
-    let activeGiftKey = null;
-    let activeVoucherDataUrl = "";
-
-    // Deterministic decorative QR-style matrix (used as placeholder until real QR image is set)
-    function drawPlaceholderQR(ctx, startX, startY, size, seedStr) {
-      const cells = 21;
-      const cell = size / cells;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(startX, startY, size, size);
-
-      let seed = 0;
-      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
-      const rand = () => {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        return seed / 4294967296;
-      };
-
-      const drawFinder = (gx, gy) => {
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(startX + gx * cell, startY + gy * cell, 7 * cell, 7 * cell);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(startX + (gx + 1) * cell, startY + (gy + 1) * cell, 5 * cell, 5 * cell);
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(startX + (gx + 2) * cell, startY + (gy + 2) * cell, 3 * cell, 3 * cell);
-      };
-
-      drawFinder(0, 0);
-      drawFinder(cells - 7, 0);
-      drawFinder(0, cells - 7);
-
-      ctx.fillStyle = "#1e293b";
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          const inTL = r < 8 && c < 8;
-          const inTR = r < 8 && c >= cells - 8;
-          const inBL = r >= cells - 8 && c < 8;
-          if (inTL || inTR || inBL) continue;
-          if (rand() > 0.48) {
-            ctx.fillRect(startX + c * cell, startY + r * cell, Math.ceil(cell), Math.ceil(cell));
-          }
-        }
-      }
-    }
-
-    function renderVoucherCard(giftKey) {
-      const gift = GIFTS[giftKey];
-      if (!gift) return;
-      activeGiftKey = giftKey;
-
-      voucherBrandEl.textContent = gift.brand;
-      voucherDescEl.textContent = gift.desc;
-      qrVoucherPanel.classList.remove("hidden");
-      saveQrStatus.textContent = "(บน iPhone สามารถกดค้างที่รูป QR เพื่อบันทึกรูปภาพได้ด้วยนะ)";
-
-      const ctx = exportCanvas.getContext("2d");
-      const W = exportCanvas.width;
-      const H = exportCanvas.height;
-
-      // Card background
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, "#fff1f2");
-      grad.addColorStop(1, "#fef3c7");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Inner white rounded frame
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(36, 36, W - 72, H - 72);
-      ctx.strokeStyle = "#f9a8d4";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
-
-      // Header text
-      ctx.fillStyle = "#db2777";
-      ctx.font = "700 32px Prompt, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(gift.brand, W / 2, 108);
-
-      ctx.fillStyle = "#475569";
-      ctx.font = "500 20px Prompt, sans-serif";
-      ctx.fillText("Happy 28th Birthday น้องปูน 🎂", W / 2, 148);
-
-      const finishDraw = () => {
-        ctx.fillStyle = "#64748b";
-        ctx.font = "600 18px Prompt, sans-serif";
-        ctx.fillText(gift.codeText, W / 2, 608);
-        ctx.fillStyle = "#ec4899";
-        ctx.font = "500 18px Prompt, sans-serif";
-        ctx.fillText("12 Dec 1998 - 12 Dec 2026 • จากพี่ 🤍", W / 2, 656);
-
-        activeVoucherDataUrl = exportCanvas.toDataURL("image/png");
-        qrPreviewImg.src = activeVoucherDataUrl;
-      };
-
-      if (gift.qrImageUrl) {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          ctx.drawImage(img, 110, 185, 380, 380);
-          finishDraw();
-        };
-        img.onerror = () => {
-          drawPlaceholderQR(ctx, 120, 195, 360, gift.codeText);
-          finishDraw();
-        };
-        img.src = gift.qrImageUrl;
-      } else {
-        drawPlaceholderQR(ctx, 120, 195, 360, gift.codeText);
-        finishDraw();
-      }
-    }
-
-    giftOptionCards.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        giftOptionCards.forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        playChime(659.25, 0.28, 0.06);
-        renderVoucherCard(btn.dataset.giftId);
-      });
-    });
-
-    btnSaveQr.addEventListener("click", async () => {
-      if (!activeVoucherDataUrl || !activeGiftKey) return;
-      const filename = `HBD-NongPoon-${activeGiftKey}.png`;
-
-      try {
-        const res = await fetch(activeVoucherDataUrl);
-        const blob = await res.blob();
-        const file = new File([blob], filename, { type: "image/png" });
-
-        // Use native iOS/Android Share Sheet (lets user tap "Save Image" on iPhone)
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "ของขวัญวันเกิดน้องปูน 🎁"
-          });
-          saveQrStatus.textContent = "✅ เปิดเมนูเซฟรูปเรียบร้อยแล้ว!";
-          return;
-        }
-      } catch (err) {
-        // Fallback to direct download below
-      }
-
-      const link = document.createElement("a");
-      link.href = activeVoucherDataUrl;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      saveQrStatus.textContent = "✅ ดาวน์โหลดรูป QR เรียบร้อยแล้ว!";
-    });
-
-    btnToLantern.addEventListener("click", () => {
-      switchStage(stage4, stage5);
-    });
-
-    // =========================================================
-    //  8. STAGE 5: CENTER-SCREEN WISH LANTERN
+    //  7. STAGE 4: SINGLE MAIN LANTERN + COMPANION LANTERNS -> AUTO STAGE 5
     // =========================================================
     const lanternLayer = document.getElementById("lantern-layer");
+    const lanternCard = document.getElementById("lantern-card");
     const wishInput = document.getElementById("wish-input");
     const btnLaunchLantern = document.getElementById("btn-launch-lantern");
-    const lanternCountNote = document.getElementById("lantern-count-note");
-    let lanternCount = 0;
+    let lanternLaunched = false;
 
-    function launchCenterLantern(text) {
-      const label = (text || "").trim() || "ขอให้น้องปูนมีความสุขมากๆ น้า ✨";
-      const lantern = document.createElement("div");
-      lantern.className = "wish-lantern";
+    function spawnCompanionLanterns() {
+      // Soft, smaller lanterns on left & right so main center lantern stays the star
+      const positions = [10, 22, 78, 88, 16, 82, 30, 70];
+      positions.forEach((leftPct, i) => {
+        setTimeout(() => {
+          const bg = document.createElement("div");
+          bg.className = "wish-lantern-bg";
+          bg.style.left = `${leftPct}%`;
+          const dur = 8.5 + Math.random() * 3.5;
+          bg.style.animationDuration = `${dur}s`;
+          const size = 28 + Math.round(Math.random() * 12);
 
-      lantern.innerHTML = `
-        <div class="px-4 py-1.5 mb-2 rounded-full bg-amber-100/95 text-slate-900 text-xs sm:text-sm font-semibold shadow-lg max-w-[260px] text-center break-words">${label.replace(/</g, "&lt;")}</div>
-        <svg width="64" height="80" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgCenter)" stroke="#FDE68A" stroke-width="1.5"/>
-          <ellipse cx="23" cy="46" rx="9" ry="3" fill="#FEF08A" opacity="0.95"/>
-          <circle cx="23" cy="44" r="4" fill="#FFFFFF"/>
+          bg.innerHTML = `
+            <svg width="${size}" height="${Math.round(size * 1.25)}" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgBg)" opacity="0.85"/>
+              <circle cx="23" cy="44" r="3" fill="#FEF08A" opacity="0.9"/>
+              <defs>
+                <linearGradient id="lgBg" x1="23" y1="6" x2="23" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FB923C"/>
+                  <stop offset="1" stop-color="#FDE68A"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          `;
+          lanternLayer.appendChild(bg);
+          setTimeout(() => bg.remove(), dur * 1000 + 300);
+        }, 400 + i * 550);
+      });
+    }
+
+    function launchSingleLantern() {
+      if (lanternLaunched) return;
+      lanternLaunched = true;
+
+      const label = (wishInput.value || "").trim() || "ขอให้น้องปูนมีความสุขมากๆ น้า ✨";
+      wishInput.blur();
+
+      // Fade out the input card so the sky & lantern shine cleanly
+      lanternCard.style.opacity = "0";
+      lanternCard.style.pointerEvents = "none";
+
+      // Launch main prominent lantern in center
+      const mainLantern = document.createElement("div");
+      mainLantern.className = "wish-lantern-main";
+      mainLantern.innerHTML = `
+        <div class="px-4 py-1.5 mb-2.5 rounded-full bg-amber-100/95 text-slate-900 text-sm font-semibold shadow-xl max-w-[270px] text-center break-words">${label.replace(/</g, "&lt;")}</div>
+        <svg width="72" height="90" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgMain)" stroke="#FEF08A" stroke-width="1.6"/>
+          <ellipse cx="23" cy="46" rx="9.5" ry="3.2" fill="#FEF08A" opacity="0.95"/>
+          <circle cx="23" cy="44" r="4.2" fill="#FFFFFF"/>
           <defs>
-            <linearGradient id="lgCenter" x1="23" y1="6" x2="23" y2="48" gradientUnits="userSpaceOnUse">
+            <linearGradient id="lgMain" x1="23" y1="6" x2="23" y2="48" gradientUnits="userSpaceOnUse">
               <stop stop-color="#F97316"/>
               <stop offset="0.55" stop-color="#FBBF24"/>
               <stop offset="1" stop-color="#FEF08A"/>
@@ -1146,38 +1031,53 @@
         </svg>
       `;
 
-      lanternLayer.appendChild(lantern);
-      playChime(587.33, 0.4, 0.07);
-      lanternCount++;
-      lanternCountNote.textContent = `✨ ปล่อยโคมขึ้นฟ้าไปแล้ว ${lanternCount} ดวง ขอให้สมหวังน้าา`;
-      setTimeout(() => lantern.remove(), 11500);
+      lanternLayer.appendChild(mainLantern);
+      playChime(587.33, 0.45, 0.075);
+
+      // Launch softer companion lanterns around it
+      spawnCompanionLanterns();
+
+      // Automatically advance to Stage 5 once her lantern floats past the screen
+      mainLantern.addEventListener("animationend", () => {
+        mainLantern.remove();
+        switchStage(stage4, stage5);
+      }, { once: true });
     }
 
-    btnLaunchLantern.addEventListener("click", () => {
-      launchCenterLantern(wishInput.value);
-      wishInput.value = "";
-    });
-
+    btnLaunchLantern.addEventListener("click", launchSingleLantern);
     wishInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        launchCenterLantern(wishInput.value);
-        wishInput.value = "";
-      }
+      if (e.key === "Enter") launchSingleLantern();
     });
 
     // =========================================================
-    //  9. REPLAY BACK TO CAKE
+    //  8. STAGE 5: LONE GIFT BOX -> LINE QR + ADD LINE BUTTON
     // =========================================================
-    document.getElementById("btn-replay").addEventListener("click", () => {
-      candlesOut = [false, false, false];
-      candleGroups.forEach((g) => g.classList.remove("candle-out"));
-      cakeGlow.style.opacity = "1";
-      cakeTitle.textContent = "หลับตาอธิษฐาน แล้วเป่าเทียนนะ";
-      cakeSubtitle.textContent = "แตะที่เทียนทีละเล่มให้ครบทั้ง 3 เล่มน้า 🕯️";
-      candleStatus.innerHTML = 'เหลือเทียนอีก <span id="candles-left">3</span> เล่ม 🕯️';
-      btnToScratch.classList.add("hidden");
-      document.body.classList.remove("dawn-mode");
-      switchStage(stage5, stage2);
+    const finalGiftWrap = document.getElementById("final-gift-wrap");
+    const finalGiftBtn = document.getElementById("final-gift-btn");
+    const finalLineCard = document.getElementById("final-line-card");
+    const lineQrImg = document.getElementById("line-qr-img");
+    const btnAddLine = document.getElementById("btn-add-line");
+    let finalGiftOpened = false;
+
+    // Configure LINE QR & Add Button
+    btnAddLine.href = LINE_CONFIG.lineAddUrl;
+    if (LINE_CONFIG.lineQrImageUrl) {
+      lineQrImg.src = LINE_CONFIG.lineQrImageUrl;
+    } else {
+      lineQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(LINE_CONFIG.lineAddUrl)}`;
+    }
+
+    finalGiftBtn.addEventListener("click", () => {
+      if (finalGiftOpened) return;
+      finalGiftOpened = true;
+      finalGiftBtn.classList.add("gift-opened");
+      playChime(783.99, 0.45, 0.08);
+      launchCelebrationFireworks();
+
+      setTimeout(() => {
+        finalGiftWrap.classList.add("hidden");
+        finalLineCard.classList.remove("hidden");
+      }, 620);
     });
   </script>
 </body>
