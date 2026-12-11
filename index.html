@@ -21,6 +21,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="poon-welcome.jpg" />
+  <link rel="preload" as="image" href="poon-happy.jpg" />
+  <link rel="preload" as="image" href="poon-wish.jpg" />
+  <link rel="preload" as="image" href="poon-cheer.jpg" />
+  <link rel="preload" as="image" href="poon-lantern.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -153,20 +158,79 @@
       visibility: visible;
     }
 
-    /* Archway Enter Arrow Pulse */
-    .arrow-walk {
-      animation: arrowWalk 1.4s ease-in-out infinite;
+    /* Festive Christmas Walkway Animations */
+    .ground-arrow-1 {
+      animation: groundStepWave 1.65s ease-in-out 0s infinite;
     }
-    @keyframes arrowWalk {
-      0%, 100% { transform: translateY(0); opacity: 0.85; }
-      50% { transform: translateY(-7px); opacity: 1; }
+    .ground-arrow-2 {
+      animation: groundStepWave 1.65s ease-in-out 0.28s infinite;
+    }
+    .ground-arrow-3 {
+      animation: groundStepWave 1.65s ease-in-out 0.56s infinite;
+    }
+    @keyframes groundStepWave {
+      0%, 100% { opacity: 0.42; transform: translateY(2px); }
+      45% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    .portal-aura {
+      transform-origin: 170px 150px;
+      animation: portalBreath 3.2s ease-in-out infinite;
+    }
+    @keyframes portalBreath {
+      0%, 100% { opacity: 0.72; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .fairy-bulb-a {
+      animation: fairyTwinkle 1.8s ease-in-out infinite;
+    }
+    .fairy-bulb-b {
+      animation: fairyTwinkle 1.8s ease-in-out 0.9s infinite;
+    }
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .ornament-sway {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: ornamentSway 3.4s ease-in-out infinite;
+    }
+    .ornament-sway-2 {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: ornamentSway 3.9s ease-in-out 1.2s infinite;
+    }
+    @keyframes ornamentSway {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+
+    .snow-spark {
+      animation: snowFloat 3s ease-in-out infinite;
+    }
+    .snow-spark-2 {
+      animation: snowFloat 3.6s ease-in-out 1.3s infinite;
+    }
+    @keyframes snowFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50% { transform: translateY(7px); opacity: 1; }
     }
 
     .arch-btn {
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
+    }
+    .arch-btn:hover {
+      transform: scale(1.02);
     }
     .arch-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
+    }
+    .arch-btn.arch-opening {
+      transform: scale(1.07);
+      filter: brightness(1.22);
     }
 
     /* Music Interlude Floating Notes */
@@ -282,6 +346,80 @@
 
     .btn-touch { touch-action: manipulation; }
 
+    /* Cartoon Nong Poon Portrait Medallion */
+    .poon-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      padding: 3px;
+      background: linear-gradient(135deg, #fde68a 0%, #f472b6 52%, #c084fc 100%);
+      box-shadow: 0 0 26px rgba(244, 114, 182, 0.42), 0 8px 20px rgba(0, 0, 0, 0.35);
+      animation: poonFloat 3.6s ease-in-out infinite;
+    }
+    .poon-avatar-img {
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+    .poon-avatar-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fef08a, #f9a8d4);
+      border: 2px solid #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    @keyframes poonFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .poon-celebrate {
+      animation: poonPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), poonFloat 3.6s ease-in-out 0.75s infinite;
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.75), 0 0 20px rgba(244, 114, 182, 0.55);
+    }
+    @keyframes poonPop {
+      0% { transform: scale(0.86); }
+      55% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Subtle Floating Audio Mute Toggle */
+    .audio-toggle-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 60;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      cursor: pointer;
+      transition: opacity 0.4s ease, transform 0.2s ease, background 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .audio-toggle-btn:active {
+      transform: scale(0.92);
+    }
+
     /* Inviting Pulse Glow for Final LINE Button */
     .btn-line-glow {
       position: relative;
@@ -323,125 +461,415 @@
   <!-- Wish Lanterns Layer -->
   <div id="lantern-layer"></div>
 
-  <!-- Optional Real Music Track (วางไฟล์ชื่อ song.mp3 ในโฟลเดอร์โปรเจคได้เลย) -->
-  <audio id="bg-music" src="song.mp3" preload="auto" loop></audio>
+  <!-- Subtle Floating Audio Toggle (Appears once music starts) -->
+  <button
+    id="audio-toggle-btn"
+    type="button"
+    class="audio-toggle-btn hidden"
+    aria-label="เปิดหรือปิดเสียงเพลง"
+    title="เปิด/ปิดเสียงเพลง"
+  >🔊</button>
 
   <!-- =========================================================
-       STAGE 1: INTRO WITH COLORFUL CUTE ARCHWAY
+       STAGE 1: INTRO WITH GRAND ENCHANTED ROYAL ARCHWAY
   ========================================================= -->
   <section id="stage-1" class="stage stage-visible z-20 w-full max-w-sm text-center">
-    <div class="night-glass rounded-3xl p-7">
-      <h1 class="text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">
+    <div class="night-glass rounded-3xl px-5 py-6 sm:p-7">
+      <!-- Cute Cartoon Nong Poon Medallion (Stage 1: Welcome Wave) -->
+      <div class="flex justify-center mb-2.5">
+        <div class="poon-avatar-wrap">
+          <img
+            src="poon-welcome.jpg"
+            alt="การ์ตูนน้องปูนโบกมือทักทาย"
+            class="poon-avatar-img w-20 h-20"
+          />
+          <span class="poon-avatar-badge" aria-hidden="true">✨</span>
+        </div>
+      </div>
+
+      <h1 class="text-xl sm:text-2xl font-bold text-white mb-1 leading-snug">
         วันสำคัญของน้องปูนรึเปล่าน้าา 🤔✨
       </h1>
-      <p class="text-sm text-pink-200/95 mb-4 leading-relaxed">
+      <p class="text-sm text-pink-200/95 mb-2 leading-relaxed">
         ไหนลองเข้าไปดูซิ 🎁💛
       </p>
 
-      <!-- Festive Birthday Archway Entrance with Balloons, Bunting & Gift Boxes -->
-      <div id="archway-btn" class="arch-btn flex justify-center my-1 cursor-pointer select-none" role="button" aria-label="เข้าสู่หน้าถัดไป">
-        <svg viewBox="0 0 260 235" class="w-64 h-56 drop-shadow-[0_14px_30px_rgba(244,114,182,0.38)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cozy Festive Christmas Birthday Walkway Entrance -->
+      <div id="archway-btn" class="arch-btn flex justify-center my-1 cursor-pointer select-none" role="button" aria-label="เดินเข้าสู่งานวันเกิด">
+        <svg viewBox="0 0 340 285" class="w-72 sm:w-80 h-auto drop-shadow-[0_16px_34px_rgba(251,191,36,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="archRainbow1" x1="40" y1="30" x2="220" y2="195" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F472B6" />
-              <stop offset="35%" stop-color="#FBBF24" />
-              <stop offset="70%" stop-color="#34D399" />
-              <stop offset="100%" stop-color="#A78BFA" />
+            <!-- Warm Festive Celebration Horizon Glow -->
+            <radialGradient id="xmasHorizonGlow" cx="50%" cy="54%" r="48%">
+              <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.72" />
+              <stop offset="35%" stop-color="#FDE68A" stop-opacity="0.42" />
+              <stop offset="68%" stop-color="#F472B6" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Glowing Snowy Walkway Path -->
+            <linearGradient id="walkwayPath" x1="170" y1="146" x2="170" y2="278" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98" />
+              <stop offset="38%" stop-color="#FEF3C7" stop-opacity="0.9" />
+              <stop offset="78%" stop-color="#FBCFE8" stop-opacity="0.82" />
+              <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0.72" />
             </linearGradient>
-            <linearGradient id="archInnerGlow" x1="130" y1="55" x2="130" y2="198" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45" />
-              <stop offset="55%" stop-color="#F472B6" stop-opacity="0.25" />
-              <stop offset="100%" stop-color="#C084FC" stop-opacity="0.1" />
+
+            <!-- Snowy Ground Bank -->
+            <linearGradient id="snowGround" x1="170" y1="180" x2="170" y2="282" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#F5F3FF" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.22" />
             </linearGradient>
-            <linearGradient id="pathGrad" x1="130" y1="142" x2="130" y2="222" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#FBCFE8" stop-opacity="0.72" />
+
+            <!-- Lush Pine Tree Gradient -->
+            <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34D399" />
+              <stop offset="48%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#064E3B" />
             </linearGradient>
+
+            <!-- Distant Soft Pine Gradient -->
+            <linearGradient id="pineBackGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.82" />
+              <stop offset="100%" stop-color="#065F46" stop-opacity="0.88" />
+            </linearGradient>
+
+            <!-- Star Halo Glow -->
+            <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
+              <stop offset="48%" stop-color="#FBBF24" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Glossy Bauble Gradients -->
+            <radialGradient id="baublePink" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FCE7F3" />
+              <stop offset="45%" stop-color="#F472B6" />
+              <stop offset="100%" stop-color="#BE185D" />
+            </radialGradient>
+            <radialGradient id="baubleRed" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FFE4E6" />
+              <stop offset="45%" stop-color="#FB7185" />
+              <stop offset="100%" stop-color="#BE123C" />
+            </radialGradient>
+            <radialGradient id="baubleGold" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FFFBEB" />
+              <stop offset="45%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#B45309" />
+            </radialGradient>
           </defs>
 
-          <!-- Floating Birthday Balloons (Left Side) -->
-          <path d="M28 74 Q32 96 42 114" stroke="#FDE68A" stroke-width="1.4" opacity="0.8" />
-          <ellipse cx="26" cy="56" rx="14" ry="18" fill="#F472B6" stroke="#FCE7F3" stroke-width="1.5" />
-          <ellipse cx="22" cy="50" rx="3" ry="5" fill="#FFFFFF" opacity="0.45" />
-          <path d="M48 50 Q50 74 56 96" stroke="#FDE68A" stroke-width="1.3" opacity="0.75" />
-          <ellipse cx="47" cy="36" rx="11" ry="14" fill="#FBBF24" stroke="#FEF3C7" stroke-width="1.4" />
-          <ellipse cx="44" cy="31" rx="2.5" ry="4" fill="#FFFFFF" opacity="0.45" />
+          <!-- Warm Radiant Christmas Party Glow Ahead -->
+          <ellipse class="portal-aura" cx="170" cy="152" rx="146" ry="112" fill="url(#xmasHorizonGlow)" />
 
-          <!-- Floating Birthday Balloons (Right Side) -->
-          <path d="M232 74 Q228 96 218 114" stroke="#FDE68A" stroke-width="1.4" opacity="0.8" />
-          <ellipse cx="234" cy="56" rx="14" ry="18" fill="#A78BFA" stroke="#EDE9FE" stroke-width="1.5" />
-          <ellipse cx="230" cy="50" rx="3" ry="5" fill="#FFFFFF" opacity="0.45" />
-          <path d="M212 50 Q210 74 204 96" stroke="#FDE68A" stroke-width="1.3" opacity="0.75" />
-          <ellipse cx="213" cy="36" rx="11" ry="14" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.4" />
-          <ellipse cx="210" cy="31" rx="2.5" ry="4" fill="#FFFFFF" opacity="0.45" />
+          <!-- Soft Snowy Hills & Ground Base -->
+          <path d="M12 222 Q90 194 170 202 Q250 194 328 222 L328 268 Q170 286 12 268 Z" fill="url(#snowGround)" />
 
-          <!-- Warm Portal Glow Inside Arch -->
-          <path d="M68 196 L68 116 C68 74 96 46 130 46 C164 46 192 74 192 116 L192 196 Z" fill="url(#archInnerGlow)" />
+          <!-- Background Smaller Snowy Christmas Trees (Depth Along Walkway) -->
+          <g opacity="0.9">
+            <!-- Back-Left Pine -->
+            <rect x="115" y="168" width="7" height="16" rx="2" fill="#78350F" />
+            <polygon points="118.5,104 97,138 140,138" fill="url(#pineBackGrad)" />
+            <polygon points="118.5,122 92,158 145,158" fill="url(#pineBackGrad)" />
+            <polygon points="118.5,140 88,174 149,174" fill="url(#pineBackGrad)" />
+            <circle class="fairy-bulb-a" cx="112" cy="132" r="2.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="126" cy="148" r="2.2" fill="#F9A8D4" />
+            <circle class="fairy-bulb-a" cx="106" cy="162" r="2.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="131" cy="166" r="2.2" fill="#7DD3FC" />
+            <path d="M118.5 96 L120.5 101 L126 101 L121.5 104 L123 109 L118.5 106 L114 109 L115.5 104 L111 101 L116.5 101 Z" fill="#FEF08A" />
 
-          <!-- Outer Colorful Rainbow Arch -->
-          <path d="M52 196 L52 116 C52 63 87 30 130 30 C173 30 208 63 208 116 L208 196" stroke="url(#archRainbow1)" stroke-width="18" stroke-linecap="round" />
-
-          <!-- Inner Dotted Fairy Trim -->
-          <path d="M66 196 L66 116 C66 72 95 44 130 44 C165 44 194 72 194 116 L194 196" stroke="#FFF1F2" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 8" />
-
-          <!-- Birthday Party Bunting Flags draped inside top of Arch -->
-          <path d="M74 84 Q130 104 186 84" stroke="#FEF08A" stroke-width="1.8" fill="none" />
-          <polygon points="82,87 96,91 87,103" fill="#FB7185" />
-          <polygon points="102,92 116,94 109,107" fill="#FBBF24" />
-          <polygon points="123,95 137,95 130,109" fill="#34D399" />
-          <polygon points="144,94 158,92 151,107" fill="#60A5FA" />
-          <polygon points="164,91 178,87 173,103" fill="#C084FC" />
-
-          <!-- Cute Mini Birthday Crown / Star on Top of Arch -->
-          <path d="M118 28 L122 14 L130 22 L138 14 L142 28 Z" fill="#FBBF24" stroke="#FEF08A" stroke-width="1.5" stroke-linejoin="round" />
-          <circle cx="122" cy="13" r="2.2" fill="#F472B6" />
-          <circle cx="130" cy="11" r="2.6" fill="#FEF08A" />
-          <circle cx="138" cy="13" r="2.2" fill="#38BDF8" />
-
-          <!-- Cozy Walkway Path leading into the Arch -->
-          <path d="M104 150 L156 150 L186 220 L74 220 Z" fill="url(#pathGrad)" />
-          <ellipse cx="130" cy="205" rx="22" ry="6" fill="#FFFFFF" opacity="0.65" />
-          <ellipse cx="130" cy="184" rx="16" ry="4.5" fill="#FFFFFF" opacity="0.55" />
-
-          <!-- Animated Forward Arrow pointing into the Archway -->
-          <g class="arrow-walk">
-            <circle cx="130" cy="132" r="20" fill="#FFFFFF" opacity="0.22" />
-            <path d="M130 143 L130 121 M130 121 L120 131 M130 121 L140 131" stroke="#FEF08A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Back-Right Pine -->
+            <rect x="218" y="168" width="7" height="16" rx="2" fill="#78350F" />
+            <polygon points="221.5,104 200,138 243,138" fill="url(#pineBackGrad)" />
+            <polygon points="221.5,122 195,158 248,158" fill="url(#pineBackGrad)" />
+            <polygon points="221.5,140 191,174 252,174" fill="url(#pineBackGrad)" />
+            <circle class="fairy-bulb-b" cx="228" cy="132" r="2.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="214" cy="148" r="2.2" fill="#F9A8D4" />
+            <circle class="fairy-bulb-b" cx="234" cy="162" r="2.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="209" cy="166" r="2.2" fill="#7DD3FC" />
+            <path d="M221.5 96 L223.5 101 L229 101 L224.5 104 L226 109 L221.5 106 L217 109 L218.5 104 L214 101 L219.5 101 Z" fill="#FEF08A" />
           </g>
 
-          <!-- Gift Boxes Stacked at Left Base -->
+          <!-- Inviting Glowing Christmas Walkway Path Leading Forward -->
           <g>
-            <!-- Bigger Pink Gift -->
-            <rect x="26" y="170" width="44" height="38" rx="6" fill="#FFE4E6" stroke="#F472B6" stroke-width="2" />
-            <rect x="44" y="170" width="8" height="38" fill="#FB7185" />
-            <rect x="24" y="164" width="48" height="10" rx="4" fill="#FBCFE8" stroke="#F472B6" stroke-width="2" />
-            <path d="M48 164 C40 154 32 158 38 164 Z" fill="#F472B6" />
-            <path d="M48 164 C56 154 64 158 58 164 Z" fill="#F472B6" />
-            <!-- Smaller Yellow Gift in front -->
-            <rect x="54" y="186" width="30" height="26" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8" />
-            <rect x="66" y="186" width="6" height="26" fill="#F59E0B" />
-            <rect x="52" y="181" width="34" height="8" rx="3" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8" />
+            <path d="M148 156 L192 156 C204 198 228 234 256 274 L84 274 C112 234 136 198 148 156 Z" fill="url(#walkwayPath)" />
+            <!-- Soft Golden Path Borders -->
+            <path d="M148 156 C136 198 112 234 84 274" stroke="#FEF08A" stroke-width="2.2" opacity="0.8" stroke-linecap="round" />
+            <path d="M192 156 C204 198 228 234 256 274" stroke="#FEF08A" stroke-width="2.2" opacity="0.8" stroke-linecap="round" />
+            <!-- Glowing Snow Stepping Highlights -->
+            <ellipse cx="170" cy="256" rx="34" ry="7" fill="#FFFFFF" opacity="0.62" />
+            <ellipse cx="170" cy="230" rx="25" ry="5.5" fill="#FFFFFF" opacity="0.56" />
+            <ellipse cx="170" cy="206" rx="18" ry="4.2" fill="#FFFFFF" opacity="0.5" />
+            <!-- Tiny Glowing Path Fairy Lights Along Edges -->
+            <circle class="fairy-bulb-a" cx="128" cy="212" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="110" cy="242" r="3.5" fill="#FDE68A" />
+            <circle class="fairy-bulb-a" cx="212" cy="212" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="230" cy="242" r="3.5" fill="#FDE68A" />
           </g>
 
-          <!-- Gift Boxes Stacked at Right Base -->
+          <!-- =================================================
+               HERO LEFT DECORATED CHRISTMAS TREE WITH FAIRY LIGHTS
+          ================================================= -->
           <g>
-            <!-- Bigger Lavender Gift -->
-            <rect x="190" y="170" width="44" height="38" rx="6" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
-            <rect x="208" y="170" width="8" height="38" fill="#A78BFA" />
-            <rect x="188" y="164" width="48" height="10" rx="4" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="2" />
-            <path d="M212 164 C204 154 196 158 202 164 Z" fill="#8B5CF6" />
-            <path d="M212 164 C220 154 228 158 222 164 Z" fill="#8B5CF6" />
-            <!-- Smaller Mint Gift in front -->
-            <rect x="176" y="186" width="30" height="26" rx="5" fill="#D1FAE5" stroke="#10B981" stroke-width="1.8" />
-            <rect x="188" y="186" width="6" height="26" fill="#34D399" />
-            <rect x="174" y="181" width="34" height="8" rx="3" fill="#A7F3D0" stroke="#10B981" stroke-width="1.8" />
+            <!-- Tree Trunk -->
+            <rect x="57" y="208" width="16" height="26" rx="3" fill="#78350F" />
+            <!-- 4 Lush Pine Tiers with Frosted Snow Trim -->
+            <path d="M65 152 L16 218 Q65 225 114 218 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <path d="M65 124 L22 184 Q65 191 108 184 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <path d="M65 98 L30 152 Q65 158 100 152 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <path d="M65 74 L40 120 Q65 125 90 120 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <!-- Soft Snow Frost on Branches -->
+            <path d="M40 120 Q52 124 65 122 Q78 124 90 120" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+            <path d="M30 152 Q47 157 65 154 Q83 157 100 152" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" opacity="0.68" />
+            <path d="M22 184 Q43 190 65 186 Q87 190 108 184" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" opacity="0.62" />
+            <!-- Draped Golden Fairy-Light Garland on Left Tree -->
+            <path d="M48 112 Q65 122 83 114" stroke="#FEF08A" stroke-width="1.5" opacity="0.85" />
+            <path d="M38 144 Q65 156 93 142" stroke="#FEF08A" stroke-width="1.5" opacity="0.85" />
+            <path d="M29 176 Q65 190 101 174" stroke="#FEF08A" stroke-width="1.6" opacity="0.85" />
+            <path d="M23 206 Q65 220 106 204" stroke="#FEF08A" stroke-width="1.6" opacity="0.85" />
+            <!-- Twinkling Fairy Lights & Shiny Baubles on Left Tree -->
+            <circle class="fairy-bulb-a" cx="54" cy="115" r="3" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="76" cy="116" r="3" fill="#F472B6" />
+            <circle class="fairy-bulb-b" cx="46" cy="147" r="3.2" fill="#7DD3FC" />
+            <circle class="fairy-bulb-a" cx="66" cy="150" r="3.4" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="85" cy="146" r="3.2" fill="#FB7185" />
+            <circle class="fairy-bulb-a" cx="38" cy="179" r="3.4" fill="#F472B6" />
+            <circle class="fairy-bulb-b" cx="59" cy="184" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="79" cy="183" r="3.4" fill="#FFFFFF" />
+            <circle class="fairy-bulb-b" cx="95" cy="177" r="3" fill="#FBBF24" />
+            <circle class="fairy-bulb-b" cx="34" cy="208" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="62" cy="212" r="3.4" fill="#FB7185" />
+            <circle class="fairy-bulb-b" cx="90" cy="208" r="3.2" fill="#7DD3FC" />
+            <!-- Glowing Golden Star Topper (Left Tree) -->
+            <circle cx="65" cy="70" r="17" fill="url(#starHalo)" />
+            <path d="M65 56 L68.5 64.5 L78 65 L70.5 71 L73 80 L65 74.8 L57 80 L59.5 71 L52 65 L61.5 64.5 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.2" stroke-linejoin="round" />
           </g>
 
-          <!-- Confetti Sparkles -->
-          <circle cx="80" cy="30" r="3" fill="#FDE047" />
-          <circle cx="182" cy="28" r="2.8" fill="#F9A8D4" />
-          <circle cx="24" cy="130" r="2.5" fill="#7DD3FC" />
-          <circle cx="238" cy="132" r="2.5" fill="#FDE047" />
+          <!-- =================================================
+               HERO RIGHT DECORATED CHRISTMAS TREE WITH FAIRY LIGHTS
+          ================================================= -->
+          <g>
+            <!-- Tree Trunk -->
+            <rect x="267" y="208" width="16" height="26" rx="3" fill="#78350F" />
+            <!-- 4 Lush Pine Tiers with Frosted Snow Trim -->
+            <path d="M275 152 L226 218 Q275 225 324 218 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <path d="M275 124 L232 184 Q275 191 318 184 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <path d="M275 98 L240 152 Q275 158 310 152 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <path d="M275 74 L250 120 Q275 125 300 120 Z" fill="url(#pineGrad)" stroke="#065F46" stroke-width="1.2" />
+            <!-- Soft Snow Frost on Branches -->
+            <path d="M250 120 Q262 124 275 122 Q288 124 300 120" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+            <path d="M240 152 Q257 157 275 154 Q293 157 310 152" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" opacity="0.68" />
+            <path d="M232 184 Q253 190 275 186 Q297 190 318 184" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" opacity="0.62" />
+            <!-- Draped Golden Fairy-Light Garland on Right Tree -->
+            <path d="M257 114 Q275 122 292 112" stroke="#FEF08A" stroke-width="1.5" opacity="0.85" />
+            <path d="M247 142 Q275 156 302 144" stroke="#FEF08A" stroke-width="1.5" opacity="0.85" />
+            <path d="M239 174 Q275 190 311 176" stroke="#FEF08A" stroke-width="1.6" opacity="0.85" />
+            <path d="M234 204 Q275 220 317 206" stroke="#FEF08A" stroke-width="1.6" opacity="0.85" />
+            <!-- Twinkling Fairy Lights & Shiny Baubles on Right Tree -->
+            <circle class="fairy-bulb-b" cx="264" cy="116" r="3" fill="#F472B6" />
+            <circle class="fairy-bulb-a" cx="286" cy="115" r="3" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="255" cy="146" r="3.2" fill="#FB7185" />
+            <circle class="fairy-bulb-b" cx="274" cy="150" r="3.4" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="294" cy="147" r="3.2" fill="#7DD3FC" />
+            <circle class="fairy-bulb-b" cx="245" cy="177" r="3" fill="#FBBF24" />
+            <circle class="fairy-bulb-a" cx="261" cy="183" r="3.4" fill="#FFFFFF" />
+            <circle class="fairy-bulb-b" cx="281" cy="184" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="302" cy="179" r="3.4" fill="#F472B6" />
+            <circle class="fairy-bulb-a" cx="250" cy="208" r="3.2" fill="#7DD3FC" />
+            <circle class="fairy-bulb-b" cx="278" cy="212" r="3.4" fill="#FB7185" />
+            <circle class="fairy-bulb-a" cx="306" cy="208" r="3.2" fill="#FEF08A" />
+            <!-- Glowing Golden Star Topper (Right Tree) -->
+            <circle cx="275" cy="70" r="17" fill="url(#starHalo)" />
+            <path d="M275 56 L278.5 64.5 L288 65 L280.5 71 L283 80 L275 74.8 L267 80 L269.5 71 L262 65 L271.5 64.5 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.2" stroke-linejoin="round" />
+          </g>
+
+          <!-- =================================================
+               ABUNDANT STACKED CHRISTMAS GIFT BOXES (LEFT SIDE)
+          ================================================= -->
+          <g>
+            <!-- Back Tall Gold Gift -->
+            <rect x="64" y="202" width="32" height="36" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6" />
+            <rect x="77" y="202" width="6" height="36" fill="#F59E0B" />
+            <rect x="62" y="197" width="36" height="7" rx="3" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5" />
+            <path d="M80 197 C74 189 69 193 74 197 Z" fill="#F59E0B" />
+            <path d="M80 197 C86 189 91 193 86 197 Z" fill="#F59E0B" />
+
+            <!-- Big Rose-Pink Gift -->
+            <rect x="20" y="220" width="46" height="38" rx="6" fill="#FFE4E6" stroke="#F472B6" stroke-width="1.8" />
+            <rect x="39" y="220" width="8" height="38" fill="#FB7185" />
+            <rect x="20" y="236" width="46" height="6" fill="#FB7185" opacity="0.85" />
+            <rect x="18" y="214" width="50" height="9" rx="4" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8" />
+            <path d="M43 214 C34 203 26 208 33 214 Z" fill="#FB7185" />
+            <path d="M43 214 C52 203 60 208 53 214 Z" fill="#FB7185" />
+
+            <!-- Ruby-Red Christmas Gift (Center-Left) -->
+            <rect x="58" y="230" width="38" height="32" rx="5" fill="#F43F5E" stroke="#FDA4AF" stroke-width="1.6" />
+            <rect x="74" y="230" width="6" height="32" fill="#FEF08A" />
+            <rect x="56" y="225" width="42" height="8" rx="3" fill="#FB7185" stroke="#FDA4AF" stroke-width="1.5" />
+            <path d="M77 225 C71 217 65 221 71 225 Z" fill="#FEF08A" />
+            <path d="M77 225 C83 217 89 221 83 225 Z" fill="#FEF08A" />
+
+            <!-- Lavender Gift Next to Path -->
+            <rect x="92" y="242" width="30" height="25" rx="4" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1.6" />
+            <rect x="104" y="242" width="6" height="25" fill="#C084FC" />
+            <rect x="90" y="237" width="34" height="7" rx="3" fill="#DDD6FE" stroke="#A78BFA" stroke-width="1.5" />
+            <circle cx="107" cy="236" r="3" fill="#FDE047" />
+
+            <!-- Cute Front Mint Gift -->
+            <rect x="34" y="248" width="28" height="22" rx="4" fill="#D1FAE5" stroke="#10B981" stroke-width="1.6" />
+            <rect x="45" y="248" width="6" height="22" fill="#F472B6" />
+            <rect x="32" y="244" width="32" height="6" rx="3" fill="#A7F3D0" stroke="#10B981" stroke-width="1.5" />
+          </g>
+
+          <!-- =================================================
+               ABUNDANT STACKED CHRISTMAS GIFT BOXES (RIGHT SIDE)
+          ================================================= -->
+          <g>
+            <!-- Back Tall Mint-Emerald Gift -->
+            <rect x="244" y="202" width="32" height="36" rx="4" fill="#D1FAE5" stroke="#10B981" stroke-width="1.6" />
+            <rect x="257" y="202" width="6" height="36" fill="#FBBF24" />
+            <rect x="242" y="197" width="36" height="7" rx="3" fill="#A7F3D0" stroke="#10B981" stroke-width="1.5" />
+            <path d="M260 197 C254 189 249 193 254 197 Z" fill="#FBBF24" />
+            <path d="M260 197 C266 189 271 193 266 197 Z" fill="#FBBF24" />
+
+            <!-- Big Cream-Ivory Gift with Rose Ribbon -->
+            <rect x="274" y="220" width="46" height="38" rx="6" fill="#FFFBEB" stroke="#FBBF24" stroke-width="1.8" />
+            <rect x="293" y="220" width="8" height="38" fill="#F472B6" />
+            <rect x="274" y="236" width="46" height="6" fill="#F472B6" opacity="0.85" />
+            <rect x="272" y="214" width="50" height="9" rx="4" fill="#FEF3C7" stroke="#FBBF24" stroke-width="1.8" />
+            <path d="M297 214 C288 203 280 208 287 214 Z" fill="#F472B6" />
+            <path d="M297 214 C306 203 314 208 307 214 Z" fill="#F472B6" />
+
+            <!-- Soft Lavender-Gold Gift (Center-Right) -->
+            <rect x="244" y="230" width="38" height="32" rx="5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.6" />
+            <rect x="260" y="230" width="6" height="32" fill="#F59E0B" />
+            <rect x="242" y="225" width="42" height="8" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5" />
+            <path d="M263 225 C257 217 251 221 257 225 Z" fill="#F59E0B" />
+            <path d="M263 225 C269 217 275 221 269 225 Z" fill="#F59E0B" />
+
+            <!-- Rose-Red Gift Next to Path -->
+            <rect x="218" y="242" width="30" height="25" rx="4" fill="#FB7185" stroke="#FFE4E6" stroke-width="1.6" />
+            <rect x="230" y="242" width="6" height="25" fill="#FEF08A" />
+            <rect x="216" y="237" width="34" height="7" rx="3" fill="#FDA4AF" stroke="#FFE4E6" stroke-width="1.5" />
+            <circle cx="233" cy="236" r="3" fill="#FEF08A" />
+
+            <!-- Cute Front Champagne-Pink Gift -->
+            <rect x="278" y="248" width="28" height="22" rx="4" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.6" />
+            <rect x="289" y="248" width="6" height="22" fill="#FBBF24" />
+            <rect x="276" y="244" width="32" height="6" rx="3" fill="#FBCFE8" stroke="#EC4899" stroke-width="1.5" />
+          </g>
+
+          <!-- =================================================
+               OVERHEAD FESTIVE PINE GARLAND & HANGING ORNAMENTS
+          ================================================= -->
+          <g>
+            <!-- Hanging Ornaments Dangling on Delicate Golden Strings -->
+            <!-- 1. Left Ruby Bauble -->
+            <g class="ornament-sway">
+              <line x1="48" y1="22" x2="48" y2="48" stroke="#FDE68A" stroke-width="1.2" />
+              <rect x="44.5" y="46" width="7" height="4" rx="1.5" fill="#FBBF24" />
+              <circle cx="48" cy="59" r="9.5" fill="url(#baubleRed)" stroke="#FFE4E6" stroke-width="1" />
+              <ellipse cx="44.5" cy="55.5" rx="2.3" ry="3.4" fill="#FFFFFF" opacity="0.55" />
+            </g>
+
+            <!-- 2. Left-Mid Golden Hanging Star -->
+            <g class="ornament-sway-2">
+              <line x1="94" y1="30" x2="94" y2="66" stroke="#FDE68A" stroke-width="1.2" />
+              <path d="M94 62 L96.6 68.5 L103.5 69 L98.2 73.5 L100 80.5 L94 76.5 L88 80.5 L89.8 73.5 L84.5 69 L91.4 68.5 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.1" stroke-linejoin="round" />
+            </g>
+
+            <!-- 3. Inner-Left Glossy Pink Bauble -->
+            <g class="ornament-sway">
+              <line x1="132" y1="28" x2="132" y2="54" stroke="#FDE68A" stroke-width="1.2" />
+              <rect x="129" y="52" width="6" height="3.5" rx="1.2" fill="#FBBF24" />
+              <circle cx="132" cy="64" r="8.5" fill="url(#baublePink)" stroke="#FCE7F3" stroke-width="1" />
+              <ellipse cx="129" cy="61" rx="2" ry="3" fill="#FFFFFF" opacity="0.6" />
+            </g>
+
+            <!-- 4. Center Glowing Golden Bell & Star Charm -->
+            <g class="ornament-sway-2">
+              <line x1="170" y1="22" x2="170" y2="48" stroke="#FEF08A" stroke-width="1.4" />
+              <circle cx="170" cy="62" r="16" fill="url(#starHalo)" opacity="0.65" />
+              <path d="M170 48 C162 48 159 55 157 65 L183 65 C181 55 178 48 170 48 Z" fill="url(#baubleGold)" stroke="#FFFBEB" stroke-width="1.2" />
+              <ellipse cx="170" cy="65" rx="13" ry="3.2" fill="#FDE68A" stroke="#D97706" stroke-width="1" />
+              <circle cx="170" cy="69" r="3" fill="#FFFBEB" />
+              <!-- Mini Red Ribbon Bow on Bell -->
+              <path d="M170 48 C164 43 160 46 164 49 Z" fill="#FB7185" />
+              <path d="M170 48 C176 43 180 46 176 49 Z" fill="#FB7185" />
+            </g>
+
+            <!-- 5. Inner-Right Champagne Gold Bauble -->
+            <g class="ornament-sway">
+              <line x1="208" y1="28" x2="208" y2="54" stroke="#FDE68A" stroke-width="1.2" />
+              <rect x="205" y="52" width="6" height="3.5" rx="1.2" fill="#FBBF24" />
+              <circle cx="208" cy="64" r="8.5" fill="url(#baubleGold)" stroke="#FFFBEB" stroke-width="1" />
+              <ellipse cx="205" cy="61" rx="2" ry="3" fill="#FFFFFF" opacity="0.6" />
+            </g>
+
+            <!-- 6. Right-Mid Golden Hanging Star -->
+            <g class="ornament-sway-2">
+              <line x1="246" y1="30" x2="246" y2="66" stroke="#FDE68A" stroke-width="1.2" />
+              <path d="M246 62 L248.6 68.5 L255.5 69 L250.2 73.5 L252 80.5 L246 76.5 L240 80.5 L241.8 73.5 L236.5 69 L243.4 68.5 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.1" stroke-linejoin="round" />
+            </g>
+
+            <!-- 7. Right Pink Bauble -->
+            <g class="ornament-sway">
+              <line x1="292" y1="22" x2="292" y2="48" stroke="#FDE68A" stroke-width="1.2" />
+              <rect x="288.5" y="46" width="7" height="4" rx="1.5" fill="#FBBF24" />
+              <circle cx="292" cy="59" r="9.5" fill="url(#baublePink)" stroke="#FCE7F3" stroke-width="1" />
+              <ellipse cx="288.5" cy="55.5" rx="2.3" ry="3.4" fill="#FFFFFF" opacity="0.55" />
+            </g>
+
+            <!-- Lush Sweeping Pine Garland Canopy Across Top -->
+            <path d="M8 12 Q90 44 170 22 Q250 44 332 12" stroke="#065F46" stroke-width="16" stroke-linecap="round" fill="none" />
+            <path d="M8 12 Q90 44 170 22 Q250 44 332 12" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 8" fill="none" />
+            <!-- Warm Golden Fairy-Light String Woven Through Canopy -->
+            <path d="M10 14 Q90 48 170 24 Q250 48 330 14" stroke="#FEF08A" stroke-width="1.8" fill="none" opacity="0.9" />
+            <circle class="fairy-bulb-a" cx="30" cy="21" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="68" cy="31" r="3.4" fill="#F9A8D4" />
+            <circle class="fairy-bulb-a" cx="110" cy="34" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-b" cx="148" cy="28" r="3.2" fill="#FFFFFF" />
+            <circle class="fairy-bulb-a" cx="192" cy="28" r="3.2" fill="#FFFFFF" />
+            <circle class="fairy-bulb-b" cx="230" cy="34" r="3.2" fill="#FEF08A" />
+            <circle class="fairy-bulb-a" cx="272" cy="31" r="3.4" fill="#F9A8D4" />
+            <circle class="fairy-bulb-b" cx="310" cy="21" r="3.2" fill="#FEF08A" />
+            <!-- Cute Red-Gold Ribbon Center Bow on Canopy -->
+            <path d="M170 22 C158 10 149 18 159 25 Z" fill="#FB7185" stroke="#FFE4E6" stroke-width="1.2" />
+            <path d="M170 22 C182 10 191 18 181 25 Z" fill="#FB7185" stroke="#FFE4E6" stroke-width="1.2" />
+            <circle cx="170" cy="22" r="4" fill="#FEF08A" />
+          </g>
+
+          <!-- Flat-on-Ground Perspective Cascading Walkway Arrows (High-Contrast Vivid Rose-Crimson) -->
+          <g>
+            <!-- Foreground Flat Arrow 1 (Widest, Lying Flat on Snowy Path) -->
+            <g class="ground-arrow-1">
+              <path d="M138 263 L170 247 L202 263 L192 267 L170 256 L148 267 Z" fill="#881337" opacity="0.34" />
+              <path d="M138 260 L170 244 L202 260 L192 264 L170 253 L148 264 Z" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" />
+            </g>
+
+            <!-- Midground Flat Arrow 2 (Medium Perspective Width) -->
+            <g class="ground-arrow-2">
+              <path d="M145 237 L170 224 L195 237 L186 240.5 L170 232 L154 240.5 Z" fill="#881337" opacity="0.34" />
+              <path d="M145 234.5 L170 221.5 L195 234.5 L186 238 L170 229.5 L154 238 Z" fill="#DB2777" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" />
+            </g>
+
+            <!-- Front Flat Arrow 3 (Narrowest, Pointing Forward Into the Glow) -->
+            <g class="ground-arrow-3">
+              <path d="M152 213 L170 202.5 L188 213 L180 216 L170 209.5 L160 216 Z" fill="#881337" opacity="0.34" />
+              <path d="M152 211 L170 200.5 L188 211 L180 214 L170 207.5 L160 214 Z" fill="#BE123C" stroke="#FEF08A" stroke-width="1.5" stroke-linejoin="round" />
+            </g>
+          </g>
+
+          <!-- Gently Drifting Snowflakes & Starlight Sparkles -->
+          <g fill="#FFFFFF">
+            <circle class="snow-spark" cx="152" cy="112" r="2.2" opacity="0.85" />
+            <circle class="snow-spark-2" cx="188" cy="122" r="2.4" fill="#FEF08A" />
+            <circle class="snow-spark" cx="170" cy="96" r="2" opacity="0.9" />
+            <circle class="snow-spark-2" cx="116" cy="86" r="1.8" opacity="0.8" />
+            <circle class="snow-spark" cx="224" cy="86" r="1.8" opacity="0.8" />
+            <circle class="snow-spark-2" cx="22" cy="116" r="2" opacity="0.75" />
+            <circle class="snow-spark" cx="318" cy="116" r="2" opacity="0.75" />
+          </g>
         </svg>
       </div>
     </div>
@@ -451,26 +879,23 @@
        INTERLUDE: MUSIC + ANIMATED MILESTONE COUNTER BEFORE CAKE
   ========================================================= -->
   <section id="stage-interlude" class="stage stage-hidden z-20 w-full max-w-sm text-center">
-    <div class="night-glass rounded-3xl p-7">
-      <div class="music-note-float text-3xl mb-2">🔊🎶</div>
-
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-300/30 text-pink-200 text-[11px] font-medium mb-5">
-        <span>✨</span>
-        <span>12 Dec 1998 — 12 Dec 2026</span>
-        <span>✨</span>
+    <div class="night-glass rounded-3xl p-8">
+      <div class="flex justify-center mb-5">
+        <div class="poon-avatar-wrap">
+          <img
+            src="poon-happy.jpg"
+            alt="การ์ตูนน้องปูน"
+            class="poon-avatar-img w-24 h-24"
+          />
+          <span class="poon-avatar-badge" aria-hidden="true">🎶</span>
+        </div>
       </div>
 
-      <!-- Clean Hero Counter: 28 ปี (= 10,227 วัน) -->
-      <div class="flex flex-col items-center justify-center">
-        <div class="flex items-baseline justify-center gap-2">
-          <span id="count-years" class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-pink-200 to-rose-300 tabular-nums leading-none">0</span>
-          <span class="text-xl font-semibold text-pink-200">ปี 🎂</span>
-        </div>
-
-        <div class="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm text-amber-100/95 tabular-nums">
-          <span class="text-pink-300">=</span>
-          <span id="count-days" class="font-semibold">0</span>
-          <span>วัน ✨</span>
+      <!-- Clean Hero Counter: 28 ปี -->
+      <div class="flex flex-col items-center justify-center py-2">
+        <div class="flex items-baseline justify-center gap-2.5">
+          <span id="count-years" class="text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-pink-200 to-rose-300 tabular-nums leading-none">0</span>
+          <span class="text-2xl font-semibold text-pink-200">ปี 🎂</span>
         </div>
       </div>
     </div>
@@ -484,14 +909,27 @@
       <div id="cake-glow" class="candle-glow-backdrop"></div>
 
       <div class="relative z-10">
-        <h2 id="cake-title" class="text-xl sm:text-2xl font-bold text-white mb-1.5">
+        <!-- Cartoon Nong Poon: Making a wish -> Happy smile once candles are out -->
+        <div class="flex justify-center mb-2.5">
+          <div id="cake-poon-wrap" class="poon-avatar-wrap">
+            <img
+              id="cake-poon-img"
+              src="poon-wish.jpg"
+              alt="การ์ตูนน้องปูนอธิษฐานวันเกิด"
+              class="poon-avatar-img w-20 h-20"
+            />
+            <span id="cake-poon-badge" class="poon-avatar-badge" aria-hidden="true">🕯️</span>
+          </div>
+        </div>
+
+        <h2 id="cake-title" class="text-lg sm:text-xl font-bold text-white mb-1.5">
           หลับตาอธิษฐาน แล้วเป่าเทียนนะครับ 🎂🕯️
         </h2>
-        <p id="cake-subtitle" class="hidden text-xs sm:text-sm text-indigo-200/85 mb-3"></p>
+        <p id="cake-subtitle" class="hidden text-xs sm:text-sm text-indigo-200/85 mb-2"></p>
 
         <!-- Cute SVG Birthday Cake -->
-        <div class="flex justify-center my-1">
-          <svg viewBox="0 0 260 225" class="w-60 h-52 select-none overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="flex justify-center my-0.5">
+          <svg viewBox="0 0 260 225" class="w-56 h-48 select-none overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="130" cy="208" rx="96" ry="12" fill="#F472B6" opacity="0.22" />
             <ellipse cx="130" cy="203" rx="88" ry="10" fill="#FFF5F7" stroke="#F9A8D4" stroke-width="2" />
 
@@ -616,7 +1054,16 @@
   ========================================================= -->
   <section id="stage-4" class="stage stage-hidden z-20 w-full max-w-sm text-center">
     <div id="lantern-card" class="night-glass rounded-3xl p-6 transition-opacity duration-700">
-      <div class="text-4xl mb-2">🏮✨</div>
+      <div class="flex justify-center mb-3">
+        <div class="poon-avatar-wrap">
+          <img
+            src="poon-lantern.jpg"
+            alt="การ์ตูนน้องปูนถือโคมลอยสีทอง"
+            class="poon-avatar-img w-24 h-24"
+          />
+          <span class="poon-avatar-badge" aria-hidden="true">🏮</span>
+        </div>
+      </div>
       <h2 class="text-xl font-bold text-white mb-1.5">
         ปล่อยโคมอธิษฐานขึ้นฟ้า 🏮✨
       </h2>
@@ -837,72 +1284,573 @@
     animateSky();
 
     // =========================================================
-    //  2. GENTLE MUSIC BOX
+    //  2. ROMANTIC PIANO + CELESTA + WARM STRINGS AUDIO ENGINE
+    //     - Stage 1 -> 2: Romantic slow waltz Happy Birthday (F Major)
+    //     - On final candle blown: Finishes current musical phrase & resolves cleanly
+    //     - On Stage 2 -> 3+: Crossfades into dreamy soft romantic underscore
     // =========================================================
     let audioCtx = null;
-    let isMusicPlaying = false;
-    let musicTimer = null;
-    let noteIndex = 0;
+    let masterGain = null;
+    let dryBus = null;
+    let wetBus = null;
+    let birthdayBus = null;
+    let ambientBus = null;
+    let sfxBus = null;
+    let isMuted = false;
 
-    const HBD_MELODY = [
-      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
-      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
-      [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 1.5],
-      [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.2]
-    ];
+    // Birthday phrase sequencer state
+    let birthdayState = "idle"; // "idle" | "playing" | "finishing" | "ended"
+    let currentPhraseIdx = 0;
+    let currentPhraseEndTime = 0;
+    let currentPhraseResolveTime = 0;
+    let birthdayTimer = null;
+    let cadencePlayed = false;
+
+    // Romantic ambient underscore state (Stage 3 -> 5)
+    let ambientRunning = false;
+    let ambientChordIdx = 0;
+    let ambientTimer = null;
+
+    const audioToggleBtn = document.getElementById("audio-toggle-btn");
+
+    function createWarmReverbIR(ctx, durationSec = 2.8, decay = 2.6) {
+      const rate = ctx.sampleRate;
+      const length = Math.floor(rate * durationSec);
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < length; i++) {
+          const t = i / length;
+          const env = Math.pow(1 - t, decay);
+          const white = Math.random() * 2 - 1;
+          // One-pole lowpass damping for silky warm wooden hall decay
+          lp = lp * 0.72 + white * 0.28;
+          data[i] = lp * env * 0.65;
+        }
+      }
+      return impulse;
+    }
 
     function ensureAudioCtx() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+        if (!AC) return null;
+        audioCtx = new AC();
+
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.value = -16;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 3;
+        compressor.attack.value = 0.01;
+        compressor.release.value = 0.2;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = isMuted ? 0.0001 : 0.92;
+
+        dryBus = audioCtx.createGain();
+        dryBus.gain.value = 0.68;
+
+        wetBus = audioCtx.createGain();
+        wetBus.gain.value = 0.48;
+
+        const convolver = audioCtx.createConvolver();
+        convolver.buffer = createWarmReverbIR(audioCtx, 2.8, 2.7);
+
+        birthdayBus = audioCtx.createGain();
+        birthdayBus.gain.value = 1.0;
+
+        ambientBus = audioCtx.createGain();
+        ambientBus.gain.value = 0.0001;
+
+        sfxBus = audioCtx.createGain();
+        sfxBus.gain.value = 1.0;
+
+        birthdayBus.connect(dryBus);
+        birthdayBus.connect(wetBus);
+        ambientBus.connect(dryBus);
+        ambientBus.connect(wetBus);
+        sfxBus.connect(dryBus);
+        sfxBus.connect(wetBus);
+
+        dryBus.connect(masterGain);
+        wetBus.connect(convolver);
+        convolver.connect(masterGain);
+
+        masterGain.connect(compressor);
+        compressor.connect(audioCtx.destination);
       }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
     }
 
-    function playChime(freq, duration = 0.35, volume = 0.06) {
-      ensureAudioCtx();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+    if (audioToggleBtn) {
+      audioToggleBtn.addEventListener("click", () => {
+        ensureAudioCtx();
+        isMuted = !isMuted;
+        audioToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+        if (masterGain && audioCtx) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(isMuted ? 0.0001 : 0.92, now + 0.25);
+        }
+      });
+    }
+
+    // Warm intimate felt-piano voice
+    function playFeltPiano(freq, startTime, duration = 1.6, velocity = 0.16, targetBus = null) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const dest = targetBus || birthdayBus || dryBus;
+      const t = Math.max(startTime, ctx.currentTime + 0.01);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      const brightCutoff = Math.min(2400, Math.max(700, freq * 4.5));
+      const warmCutoff = Math.min(950, Math.max(360, freq * 1.55));
+      filter.frequency.setValueAtTime(brightCutoff, t);
+      filter.frequency.exponentialRampToValueAtTime(warmCutoff, t + Math.min(duration * 0.75, 1.4));
+      filter.Q.value = 0.6;
+
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(velocity, t + 0.022);
+      env.gain.exponentialRampToValueAtTime(velocity * 0.42, t + Math.min(0.45, duration * 0.45));
+      env.gain.exponentialRampToValueAtTime(0.0001, t + duration + 0.85);
+
+      // Soft detuned fundamental pair (triangle + sine)
+      const osc1 = ctx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, t);
+
+      const osc2 = ctx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 1.0012, t);
+      const osc2Gain = ctx.createGain();
+      osc2Gain.gain.value = 0.55;
+
+      // Gentle 2nd harmonic warmth that decays faster
+      const oscH2 = ctx.createOscillator();
+      oscH2.type = "sine";
+      oscH2.frequency.setValueAtTime(freq * 2, t);
+      const h2Gain = ctx.createGain();
+      h2Gain.gain.setValueAtTime(0.18, t);
+      h2Gain.gain.exponentialRampToValueAtTime(0.001, t + Math.min(0.65, duration * 0.6));
+
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      oscH2.connect(h2Gain);
+      h2Gain.connect(filter);
+
+      filter.connect(env);
+      env.connect(dest);
+
+      const stopAt = t + duration + 0.95;
+      osc1.start(t);
+      osc2.start(t);
+      oscH2.start(t);
+      osc1.stop(stopAt);
+      osc2.stop(stopAt);
+      oscH2.stop(stopAt);
+    }
+
+    // Delicate starry celesta / music-box shimmer
+    function playCelesta(freq, startTime, duration = 1.4, velocity = 0.055, targetBus = null) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const dest = targetBus || birthdayBus || wetBus;
+      const t = Math.max(startTime, ctx.currentTime + 0.01);
+
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(velocity, t + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+      const osc = ctx.createOscillator();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
+      osc.frequency.setValueAtTime(freq, t);
+
+      const bell = ctx.createOscillator();
+      bell.type = "sine";
+      bell.frequency.setValueAtTime(freq * 2, t);
+      const bellGain = ctx.createGain();
+      bellGain.gain.setValueAtTime(0.14, t);
+      bellGain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+
+      osc.connect(env);
+      bell.connect(bellGain);
+      bellGain.connect(env);
+      env.connect(dest);
+
+      osc.start(t);
+      bell.start(t);
+      osc.stop(t + duration + 0.06);
+      bell.stop(t + 0.28);
     }
 
-    function playNextNote() {
-      if (!isMusicPlaying) return;
-      const [freq, beats] = HBD_MELODY[noteIndex % HBD_MELODY.length];
-      const ms = beats * 390;
-      playChime(freq, Math.min(ms / 1000 + 0.18, 0.9), 0.048);
-      noteIndex = (noteIndex + 1) % HBD_MELODY.length;
-      musicTimer = setTimeout(playNextNote, ms);
+    // Lush slow-breathing warm romantic string/pad chord
+    function playWarmPadChord(freqs, startTime, duration = 4.6, peakVol = 0.026, targetBus = null) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const dest = targetBus || ambientBus || wetBus;
+      const t = Math.max(startTime, ctx.currentTime + 0.01);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(520, t);
+      filter.frequency.linearRampToValueAtTime(760, t + duration * 0.45);
+      filter.frequency.linearRampToValueAtTime(480, t + duration);
+      filter.Q.value = 0.5;
+
+      const env = ctx.createGain();
+      const attack = Math.min(1.5, duration * 0.32);
+      const release = Math.min(2.1, duration * 0.42);
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(peakVol, t + attack);
+      env.gain.linearRampToValueAtTime(peakVol * 0.88, t + Math.max(attack + 0.1, duration - release));
+      env.gain.exponentialRampToValueAtTime(0.0001, t + duration + 0.35);
+
+      filter.connect(env);
+      env.connect(dest);
+
+      const perNote = 1 / Math.sqrt(freqs.length);
+      freqs.forEach((f) => {
+        [-0.0022, 0.0022].forEach((detuneRatio) => {
+          const osc = ctx.createOscillator();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f * (1 + detuneRatio), t);
+          const g = ctx.createGain();
+          g.gain.value = perNote * 0.5;
+          osc.connect(g);
+          g.connect(filter);
+          osc.start(t);
+          osc.stop(t + duration + 0.45);
+        });
+      });
+    }
+
+    // Soft interactive sparkle chime (used for candle blow, scratch reveal, gift)
+    function playChime(freq, duration = 0.65, volume = 0.065) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      playCelesta(freq, ctx.currentTime + 0.01, duration + 0.5, volume, sfxBus);
+    }
+
+    function playRomanticArpeggio(notes, stepSec = 0.085, velocity = 0.055, targetBus = null) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const base = ctx.currentTime + 0.02;
+      notes.forEach((freq, i) => {
+        playCelesta(freq, base + i * stepSec, 1.5, velocity, targetBus || sfxBus);
+      });
+    }
+
+    // =========================================================
+    //  2A. ROMANTIC HAPPY BIRTHDAY (F MAJOR SLOW WALTZ)
+    // =========================================================
+    const HBD_BEAT = 0.78; // ~77 BPM tender romantic waltz
+
+    const HBD_PHRASES = [
+      // Phrase 0: "Happy birthday to you" (Fmaj7 -> C9sus4/C7)
+      {
+        resolvesHome: false,
+        melody: [
+          { f: 261.63, at: 0.00, dur: 0.72, v: 0.14 },
+          { f: 261.63, at: 0.72, dur: 0.32, v: 0.13 },
+          { f: 293.66, at: 1.00, dur: 1.15, v: 0.17, sparkle: true },
+          { f: 261.63, at: 2.00, dur: 1.10, v: 0.15 },
+          { f: 349.23, at: 3.00, dur: 1.15, v: 0.18, sparkle: true },
+          { f: 329.63, at: 4.00, dur: 2.25, v: 0.16 }
+        ],
+        lh: [
+          { f: 174.61, at: 1.00, dur: 2.6, v: 0.10 },
+          { f: 220.00, at: 1.50, dur: 2.0, v: 0.075 },
+          { f: 261.63, at: 2.00, dur: 1.8, v: 0.075 },
+          { f: 329.63, at: 2.50, dur: 1.5, v: 0.065 },
+          { f: 130.81, at: 4.00, dur: 2.2, v: 0.10 },
+          { f: 196.00, at: 4.55, dur: 1.8, v: 0.075 },
+          { f: 233.08, at: 5.10, dur: 1.5, v: 0.07 }
+        ],
+        pads: [
+          { freqs: [174.61, 220.00, 261.63, 329.63], at: 1.00, dur: 3.1 },
+          { freqs: [130.81, 196.00, 233.08, 293.66], at: 4.00, dur: 2.3 }
+        ],
+        totalBeats: 6.25
+      },
+      // Phrase 1: "Happy birthday to you" (C7 -> Fmaj7 — resolves warmly!)
+      {
+        resolvesHome: true,
+        melody: [
+          { f: 261.63, at: 0.00, dur: 0.72, v: 0.14 },
+          { f: 261.63, at: 0.72, dur: 0.32, v: 0.13 },
+          { f: 293.66, at: 1.00, dur: 1.15, v: 0.17, sparkle: true },
+          { f: 261.63, at: 2.00, dur: 1.10, v: 0.15 },
+          { f: 392.00, at: 3.00, dur: 1.15, v: 0.18, sparkle: true },
+          { f: 349.23, at: 4.00, dur: 2.35, v: 0.17, sparkle: true }
+        ],
+        lh: [
+          { f: 130.81, at: 1.00, dur: 2.5, v: 0.10 },
+          { f: 196.00, at: 1.50, dur: 2.0, v: 0.075 },
+          { f: 233.08, at: 2.00, dur: 1.8, v: 0.075 },
+          { f: 329.63, at: 2.50, dur: 1.5, v: 0.065 },
+          { f: 174.61, at: 4.00, dur: 2.4, v: 0.105 },
+          { f: 220.00, at: 4.55, dur: 2.0, v: 0.075 },
+          { f: 261.63, at: 5.10, dur: 1.8, v: 0.075 }
+        ],
+        pads: [
+          { freqs: [130.81, 196.00, 233.08, 329.63], at: 1.00, dur: 3.0 },
+          { freqs: [174.61, 220.00, 261.63, 329.63], at: 4.00, dur: 2.4 }
+        ],
+        totalBeats: 6.35
+      },
+      // Phrase 2: "Happy birthday dear น้องปูน..." (Fmaj7 -> Dm9 -> Bbmaj7)
+      {
+        resolvesHome: false,
+        melody: [
+          { f: 261.63, at: 0.00, dur: 0.72, v: 0.14 },
+          { f: 261.63, at: 0.72, dur: 0.32, v: 0.14 },
+          { f: 523.25, at: 1.02, dur: 1.25, v: 0.19, sparkle: true },
+          { f: 440.00, at: 2.10, dur: 1.15, v: 0.17 },
+          { f: 349.23, at: 3.12, dur: 1.15, v: 0.16 },
+          { f: 329.63, at: 4.15, dur: 1.15, v: 0.16 },
+          { f: 293.66, at: 5.20, dur: 1.95, v: 0.15, sparkle: true }
+        ],
+        lh: [
+          { f: 146.83, at: 1.02, dur: 2.8, v: 0.10 },
+          { f: 220.00, at: 1.58, dur: 2.2, v: 0.075 },
+          { f: 261.63, at: 2.12, dur: 1.9, v: 0.075 },
+          { f: 329.63, at: 2.68, dur: 1.6, v: 0.065 },
+          { f: 116.54, at: 4.15, dur: 2.9, v: 0.10 },
+          { f: 174.61, at: 4.72, dur: 2.3, v: 0.075 },
+          { f: 220.00, at: 5.28, dur: 2.0, v: 0.07 }
+        ],
+        pads: [
+          { freqs: [146.83, 220.00, 261.63, 329.63], at: 1.02, dur: 3.15 },
+          { freqs: [116.54, 174.61, 220.00, 293.66], at: 4.15, dur: 2.95 }
+        ],
+        totalBeats: 7.15
+      },
+      // Phrase 3: "Happy birthday to you..." (Gm7 -> C9sus4 -> Fmaj9 — grand tender resolution)
+      {
+        resolvesHome: true,
+        melody: [
+          { f: 466.16, at: 0.00, dur: 0.72, v: 0.16 },
+          { f: 466.16, at: 0.72, dur: 0.32, v: 0.15 },
+          { f: 440.00, at: 1.04, dur: 1.20, v: 0.18, sparkle: true },
+          { f: 349.23, at: 2.12, dur: 1.15, v: 0.16 },
+          { f: 392.00, at: 3.20, dur: 1.30, v: 0.17, sparkle: true },
+          { f: 349.23, at: 4.42, dur: 3.10, v: 0.17, sparkle: true }
+        ],
+        lh: [
+          { f: 196.00, at: 1.04, dur: 2.2, v: 0.095 },
+          { f: 233.08, at: 1.60, dur: 1.8, v: 0.07 },
+          { f: 130.81, at: 3.20, dur: 1.5, v: 0.095 },
+          { f: 196.00, at: 3.65, dur: 1.3, v: 0.07 },
+          { f: 174.61, at: 4.42, dur: 3.2, v: 0.105 },
+          { f: 261.63, at: 4.88, dur: 2.8, v: 0.075 },
+          { f: 392.00, at: 5.34, dur: 2.4, v: 0.07 },
+          { f: 440.00, at: 5.76, dur: 2.2, v: 0.065 }
+        ],
+        pads: [
+          { freqs: [130.81, 196.00, 233.08, 293.66], at: 1.04, dur: 3.3 },
+          { freqs: [174.61, 220.00, 261.63, 329.63], at: 4.42, dur: 3.2 }
+        ],
+        totalBeats: 7.55
+      }
+    ];
+
+    function playFinalBirthdayCadence(atTime) {
+      if (cadencePlayed) return;
+      cadencePlayed = true;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const t = Math.max(atTime, ctx.currentTime + 0.04);
+      // Warm rolled Fmaj9 piano + celesta ending chord that rings into the starry night
+      const pianoChord = [174.61, 261.63, 329.63, 392.00, 440.00, 523.25];
+      pianoChord.forEach((f, idx) => {
+        playFeltPiano(f, t + idx * 0.09, 3.2, 0.11 - idx * 0.008, birthdayBus);
+      });
+      const sparkleNotes = [523.25, 659.25, 698.46, 880.00];
+      sparkleNotes.forEach((f, idx) => {
+        playCelesta(f, t + 0.35 + idx * 0.13, 2.4, 0.045, birthdayBus);
+      });
+      playWarmPadChord([174.61, 261.63, 329.63, 440.00], t, 3.8, 0.022, birthdayBus);
+    }
+
+    function scheduleBirthdayPhrase(phraseIdx, startTime, isFinalPhrase = false) {
+      const ctx = ensureAudioCtx();
+      if (!ctx || birthdayState === "ended") return;
+
+      const phrase = HBD_PHRASES[phraseIdx];
+      currentPhraseIdx = phraseIdx;
+      // Gentle ritardando (slightly slower & tender) when this is the concluding phrase
+      const beatLen = isFinalPhrase ? HBD_BEAT * 1.07 : HBD_BEAT;
+      const phraseDurSec = phrase.totalBeats * beatLen;
+      currentPhraseEndTime = startTime + phraseDurSec;
+      const resolveBeat = phraseIdx === 3 ? 4.42 : 4.00;
+      currentPhraseResolveTime = startTime + resolveBeat * beatLen + 0.08;
+
+      phrase.melody.forEach((n) => {
+        const noteStart = startTime + n.at * beatLen;
+        const noteDur = n.dur * beatLen;
+        playFeltPiano(n.f, noteStart, noteDur, n.v, birthdayBus);
+        if (n.sparkle) {
+          playCelesta(n.f * 2, noteStart + 0.015, Math.min(noteDur + 0.6, 2.0), 0.036, birthdayBus);
+        }
+      });
+
+      phrase.lh.forEach((n) => {
+        playFeltPiano(n.f, startTime + n.at * beatLen, n.dur * beatLen, n.v, birthdayBus);
+      });
+
+      phrase.pads.forEach((p) => {
+        playWarmPadChord(p.freqs, startTime + p.at * beatLen, p.dur * beatLen, 0.02, birthdayBus);
+      });
+
+      if (isFinalPhrase && phrase.resolvesHome) {
+        // Place the tender rolled Fmaj9 sparkle right on the final resolving beat
+        playFinalBirthdayCadence(currentPhraseResolveTime);
+      }
+
+      // Look ahead ~220ms before this phrase ends to decide the next phrase cleanly
+      const delayMs = Math.max(120, (currentPhraseEndTime - ctx.currentTime - 0.22) * 1000);
+      clearTimeout(birthdayTimer);
+      birthdayTimer = setTimeout(() => {
+        if (birthdayState === "ended") return;
+
+        // If candles were blown out during this phrase:
+        if (birthdayState === "finishing") {
+          if (phrase.resolvesHome) {
+            // Current phrase already resolved cleanly on Fmaj7/Fmaj9 -> end right here!
+            if (!cadencePlayed) {
+              playFinalBirthdayCadence(Math.max(ctx.currentTime + 0.04, currentPhraseEndTime - 0.45));
+            }
+            birthdayState = "ended";
+            return;
+          }
+          // Current phrase ended on an open chord (Phrase 0 or 2) -> play the resolving partner phrase (1 or 3) and stop!
+          const resolvingIdx = phraseIdx === 0 ? 1 : 3;
+          scheduleBirthdayPhrase(resolvingIdx, Math.max(ctx.currentTime + 0.06, currentPhraseEndTime), true);
+          return;
+        }
+
+        // Normal loop while still on Interlude / Cake with candles lit
+        const nextIdx = (phraseIdx + 1) % HBD_PHRASES.length;
+        const versePause = nextIdx === 0 ? 0.95 : 0.08;
+        scheduleBirthdayPhrase(nextIdx, Math.max(ctx.currentTime + 0.06, currentPhraseEndTime + versePause), false);
+      }, delayMs);
     }
 
     function startMusic() {
-      if (isMusicPlaying) return;
-      ensureAudioCtx();
-      isMusicPlaying = true;
+      if (birthdayState !== "idle") return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      if (audioToggleBtn) audioToggleBtn.classList.remove("hidden");
 
-      const bgAudio = document.getElementById("bg-music");
-      if (bgAudio) {
-        bgAudio.volume = 0.7;
-        const playPromise = bgAudio.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {
-            // Fallback to gentle music box if song.mp3 is not added yet
-            playNextNote();
-          });
-          return;
-        }
+      birthdayState = "playing";
+      cadencePlayed = false;
+      birthdayBus.gain.setValueAtTime(1.0, ctx.currentTime);
+      scheduleBirthdayPhrase(0, ctx.currentTime + 0.12, false);
+    }
+
+    // Triggered when the 3rd (last) candle is blown out:
+    // Lets the romantic birthday song finish its current musical phrase gracefully!
+    function finishBirthdayAtPhraseEnd() {
+      if (birthdayState !== "playing") return;
+      birthdayState = "finishing";
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      const phrase = HBD_PHRASES[currentPhraseIdx];
+      // If we're already inside a home-resolving phrase (1 or 3), land the warm ending shimmer on its exact resolving beat
+      if (phrase && phrase.resolvesHome && !cadencePlayed) {
+        const shimmerAt = Math.max(ctx.currentTime + 0.08, currentPhraseResolveTime);
+        playFinalBirthdayCadence(shimmerAt);
       }
-      playNextNote();
+    }
+
+    // =========================================================
+    //  2B. DREAMY ROMANTIC AMBIENT UNDERSCORE (STAGE 3 -> STAGE 5)
+    //      "เปลี่ยนหน้าค่อยเปลี่ยนเป็นเพลงซาวด์คลอๆ"
+    // =========================================================
+    const AMBIENT_CHORDS = [
+      // Fmaj9
+      { pad: [174.61, 261.63, 329.63, 440.00], arp: [174.61, 261.63, 392.00, 440.00, 523.25, 659.25], bell: 880.00 },
+      // Dm9
+      { pad: [146.83, 220.00, 329.63, 349.23], arp: [146.83, 220.00, 329.63, 349.23, 523.25, 440.00], bell: 659.25 },
+      // Bbmaj9
+      { pad: [116.54, 174.61, 293.66, 349.23], arp: [116.54, 174.61, 261.63, 293.66, 440.00, 587.33], bell: 698.46 },
+      // C6/9
+      { pad: [130.81, 196.00, 293.66, 329.63], arp: [130.81, 196.00, 261.63, 293.66, 392.00, 523.25], bell: 783.99 },
+      // Am7
+      { pad: [110.00, 164.81, 261.63, 392.00], arp: [110.00, 196.00, 261.63, 329.63, 440.00, 523.25], bell: 659.25 },
+      // Dm7
+      { pad: [146.83, 220.00, 261.63, 349.23], arp: [146.83, 220.00, 261.63, 349.23, 440.00, 659.25], bell: 587.33 },
+      // Gm9
+      { pad: [196.00, 233.08, 293.66, 349.23], arp: [196.00, 233.08, 293.66, 349.23, 392.00, 440.00], bell: 698.46 },
+      // C9sus4
+      { pad: [130.81, 174.61, 233.08, 293.66], arp: [130.81, 196.00, 233.08, 293.66, 349.23, 392.00], bell: 523.25 }
+    ];
+
+    function scheduleAmbientBar(startTime) {
+      if (!ambientRunning) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      const barDur = 5.4; // Slow, floating nocturnal romantic pace
+      const chord = AMBIENT_CHORDS[ambientChordIdx % AMBIENT_CHORDS.length];
+      ambientChordIdx = (ambientChordIdx + 1) % AMBIENT_CHORDS.length;
+
+      // Silky soft string pad bed
+      playWarmPadChord(chord.pad, startTime, barDur + 0.8, 0.028, ambientBus);
+
+      // Whisper-soft sparse felt-piano droplets floating over the pad
+      const offsets = [0.05, 0.85, 1.75, 2.55, 3.45, 4.35];
+      chord.arp.forEach((freq, i) => {
+        const vel = i === 0 ? 0.085 : (0.055 + (i % 2) * 0.012);
+        playFeltPiano(freq, startTime + offsets[i], 2.2, vel, ambientBus);
+      });
+
+      // Occasional distant starry celesta twinkle
+      playCelesta(chord.bell, startTime + 2.6, 2.4, 0.025, ambientBus);
+
+      const nextStart = startTime + barDur;
+      const delayMs = Math.max(200, (nextStart - ctx.currentTime - 0.3) * 1000);
+      clearTimeout(ambientTimer);
+      ambientTimer = setTimeout(() => {
+        if (ambientRunning) scheduleAmbientBar(Math.max(ctx.currentTime + 0.06, nextStart));
+      }, delayMs);
+    }
+
+    function transitionToRomanticUnderscore() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      if (audioToggleBtn) audioToggleBtn.classList.remove("hidden");
+
+      // Gracefully stop any remaining birthday phrase and fade its bus out smoothly
+      birthdayState = "ended";
+      clearTimeout(birthdayTimer);
+      const now = ctx.currentTime;
+      if (birthdayBus) {
+        birthdayBus.gain.cancelScheduledValues(now);
+        birthdayBus.gain.setValueAtTime(Math.max(birthdayBus.gain.value, 0.0001), now);
+        birthdayBus.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      }
+
+      if (ambientRunning) return;
+      ambientRunning = true;
+      ambientChordIdx = 0;
+
+      // Gently swell the soft romantic background underscore in
+      ambientBus.gain.cancelScheduledValues(now);
+      ambientBus.gain.setValueAtTime(0.0001, now);
+      ambientBus.gain.linearRampToValueAtTime(0.95, now + 1.8);
+
+      scheduleAmbientBar(now + 0.15);
     }
 
     // =========================================================
@@ -938,20 +1886,17 @@
     // =========================================================
     const archwayBtn = document.getElementById("archway-btn");
     const countYearsEl = document.getElementById("count-years");
-    const countDaysEl = document.getElementById("count-days");
     let enteredArch = false;
 
     function runMilestoneCounter(durationMs = 2500) {
       const startTime = performance.now();
       const targetYears = 28;
-      const targetDays = 10227;
 
       function tick(now) {
         const progress = Math.min((now - startTime) / durationMs, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
 
         countYearsEl.textContent = Math.round(targetYears * eased).toLocaleString("en-US");
-        countDaysEl.textContent = Math.round(targetDays * eased).toLocaleString("en-US");
 
         if (progress < 1) {
           requestAnimationFrame(tick);
@@ -967,14 +1912,18 @@
       if (enteredArch) return;
       enteredArch = true;
       startMusic();
-      spawnFirework(window.innerWidth / 2, window.innerHeight * 0.4);
-      switchStage(stage1, stageInterlude);
+      archwayBtn.classList.add("arch-opening");
+      playRomanticArpeggio([523.25, 659.25, 783.99, 1046.50], 0.06, 0.045);
+      spawnFirework(window.innerWidth / 2, window.innerHeight * 0.38);
 
-      // Animate rolling numbers while song plays, then smoothly reveal cake
-      setTimeout(() => runMilestoneCounter(2500), 250);
+      // Let the golden palace double-gates swing open before entering Stage Interlude
       setTimeout(() => {
-        switchStage(stageInterlude, stage2);
-      }, 4200);
+        switchStage(stage1, stageInterlude);
+        setTimeout(() => runMilestoneCounter(2500), 220);
+        setTimeout(() => {
+          switchStage(stageInterlude, stage2);
+        }, 4100);
+      }, 480);
     });
 
     // =========================================================
@@ -986,17 +1935,21 @@
     const cakeGlow = document.getElementById("cake-glow");
     const candleStatus = document.getElementById("candle-status");
     const btnToScratch = document.getElementById("btn-to-scratch");
+    const cakePoonWrap = document.getElementById("cake-poon-wrap");
+    const cakePoonImg = document.getElementById("cake-poon-img");
+    const cakePoonBadge = document.getElementById("cake-poon-badge");
 
     let candlesOut = [false, false, false];
     const CANDLE_WISHES = ["✨ ขอให้สมหวังนะ!", "💖 ขอให้ยิ้มเยอะๆ!", "🎉 สุขสันต์วันเกิดน้องปูน!"];
+    const CANDLE_CHIME_NOTES = [523.25, 659.25, 698.46]; // C5, E5, F5 (F Major romantic notes)
 
     function extinguishCandle(idx, x, y) {
       if (candlesOut[idx]) return;
       candlesOut[idx] = true;
       candleGroups[idx].classList.add("candle-out");
-      playChime(523.25 + idx * 110, 0.3, 0.08);
 
       const blownCount = candlesOut.filter(Boolean).length;
+      playChime(CANDLE_CHIME_NOTES[blownCount - 1] || 698.46, 0.55, 0.055);
       if (typeof x === "number" && typeof y === "number") {
         spawnToast(x, y, CANDLE_WISHES[blownCount - 1] || "✨");
       }
@@ -1007,6 +1960,17 @@
       if (span) span.textContent = String(left);
 
       if (left === 0) {
+        // Let the romantic Happy Birthday song finish its current phrase cleanly!
+        finishBirthdayAtPhraseEnd();
+
+        // Switch cartoon Nong Poon from making a wish -> joyful birthday celebration with fireworks!
+        if (cakePoonImg) {
+          cakePoonImg.src = "poon-cheer.jpg";
+          cakePoonImg.alt = "การ์ตูนน้องปูนยิ้มดีใจฉลองวันเกิด";
+        }
+        if (cakePoonBadge) cakePoonBadge.textContent = "🎉";
+        if (cakePoonWrap) cakePoonWrap.classList.add("poon-celebrate");
+
         document.body.classList.add("dawn-mode");
         cakeTitle.textContent = "Happy Birthday ครับ น้องปูนนน! 🎉🎂";
         cakeSubtitle.textContent = "ขอให้คำอธิษฐานของน้องปูนเป็นจริงทุกข้อเลยยยย ✨💖";
@@ -1023,6 +1987,8 @@
     });
 
     btnToScratch.addEventListener("click", () => {
+      // Transition to soft romantic ambient background underscore on page change!
+      transitionToRomanticUnderscore();
       switchStage(stage2, stage3);
       setTimeout(initScratchCard, 120);
     });
@@ -1100,7 +2066,7 @@
         scratchCleared = true;
         scratchCanvas.style.opacity = "0";
         scratchCanvas.style.pointerEvents = "none";
-        playChime(783.99, 0.45, 0.08);
+        playRomanticArpeggio([523.25, 659.25, 698.46, 880.00], 0.08, 0.05);
         // Wait 7 seconds for reading before showing the lantern button
         setTimeout(() => {
           btnToLantern.classList.remove("hidden");
@@ -1197,7 +2163,7 @@
       `;
 
       lanternLayer.appendChild(mainLantern);
-      playChime(587.33, 0.45, 0.075);
+      playRomanticArpeggio([349.23, 440.00, 523.25, 659.25, 783.99, 880.00, 1046.50], 0.075, 0.048);
 
       // Launch softer companion lanterns around it
       spawnCompanionLanterns();
@@ -1229,7 +2195,7 @@
       if (finalGiftOpened) return;
       finalGiftOpened = true;
       finalGiftBtn.classList.add("gift-opened");
-      playChime(783.99, 0.45, 0.08);
+      playRomanticArpeggio([523.25, 659.25, 698.46, 783.99, 1046.50], 0.07, 0.052);
       launchCelebrationFireworks();
 
       setTimeout(() => {
