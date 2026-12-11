@@ -357,13 +357,36 @@
   </section>
 
   <!-- =========================================================
-       INTERLUDE: 3-SECOND MUSIC INTRO BEFORE CAKE APPEARS
+       INTERLUDE: MUSIC + ANIMATED MILESTONE COUNTER BEFORE CAKE
   ========================================================= -->
   <section id="stage-interlude" class="stage stage-hidden z-20 w-full max-w-sm text-center">
-    <div class="flex flex-col items-center justify-center py-12">
-      <div class="music-note-float text-5xl mb-3">🎵✨</div>
-      <p class="text-2xl text-pink-200/90 tracking-wide animate-pulse">
-        🔊🎶
+    <div class="night-glass rounded-3xl p-6">
+      <div class="music-note-float text-3xl mb-2">🔊🎶</div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-300/30 text-pink-200 text-[11px] font-medium mb-5">
+        <span>✨</span>
+        <span>12 Dec 1998 — 12 Dec 2026</span>
+        <span>✨</span>
+      </div>
+
+      <!-- Animated Rolling Counters -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3.5 px-2">
+          <div id="count-years" class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 to-pink-300 tabular-nums">0</div>
+          <div class="text-[11px] text-indigo-200/85 mt-1">ปี 🎂</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3.5 px-2">
+          <div id="count-days" class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-pink-200 to-rose-300 tabular-nums">0</div>
+          <div class="text-[11px] text-indigo-200/85 mt-1">วัน ☀️</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3.5 px-2">
+          <div id="count-hours" class="text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-violet-200 to-amber-200 tabular-nums">0</div>
+          <div class="text-[11px] text-indigo-200/85 mt-1">ชั่วโมง ⏰</div>
+        </div>
+      </div>
+
+      <p id="milestone-caption" class="text-xs sm:text-sm text-pink-100/95 leading-relaxed opacity-0 transition-opacity duration-700">
+        ขอบคุณที่เกิดมาเป็นความสดใสของโลกใบนี้นะครับ 🌍💖
       </p>
     </div>
   </section>
@@ -812,10 +835,39 @@
     }
 
     // =========================================================
-    //  4. STAGE 1 -> 3-SECOND MUSIC INTRO -> STAGE 2 (CAKE)
+    //  4. STAGE 1 -> MUSIC + ROLLING COUNTER -> STAGE 2 (CAKE)
     // =========================================================
     const archwayBtn = document.getElementById("archway-btn");
+    const countYearsEl = document.getElementById("count-years");
+    const countDaysEl = document.getElementById("count-days");
+    const countHoursEl = document.getElementById("count-hours");
+    const milestoneCaption = document.getElementById("milestone-caption");
     let enteredArch = false;
+
+    function runMilestoneCounter(durationMs = 2800) {
+      const startTime = performance.now();
+      const targetYears = 28;
+      const targetDays = 10227;
+      const targetHours = 245448;
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / durationMs, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        countYearsEl.textContent = Math.round(targetYears * eased).toLocaleString("en-US");
+        countDaysEl.textContent = Math.round(targetDays * eased).toLocaleString("en-US");
+        countHoursEl.textContent = Math.round(targetHours * eased).toLocaleString("en-US");
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          milestoneCaption.style.opacity = "1";
+          spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.3);
+          spawnFirework(window.innerWidth * 0.7, window.innerHeight * 0.32);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
 
     archwayBtn.addEventListener("click", () => {
       if (enteredArch) return;
@@ -824,10 +876,11 @@
       spawnFirework(window.innerWidth / 2, window.innerHeight * 0.4);
       switchStage(stage1, stageInterlude);
 
-      // Play music for 3 seconds before revealing the cake
+      // Animate rolling numbers while song plays, then smoothly reveal cake
+      setTimeout(() => runMilestoneCounter(2800), 250);
       setTimeout(() => {
         switchStage(stageInterlude, stage2);
-      }, 3000);
+      }, 5400);
     });
 
     // =========================================================
