@@ -498,11 +498,15 @@
   ========================================================= -->
   <section id="stage-3" class="stage stage-hidden z-20 w-full max-w-sm text-center">
     <div class="night-glass rounded-3xl p-6">
-      <div class="scratch-container border-2 border-pink-200/60 bg-gradient-to-br from-pink-50 via-rose-50 to-amber-50 p-6 min-h-[210px] flex flex-col items-center justify-center">
-        <div class="text-3xl mb-2.5">🎂💖</div>
-        <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
-          สุขสันต์วันเกิดนะครับน้องปูน 🎂✨ ขอให้หนูมีความสุขมากๆ 💖 มีแต่เรื่องดีๆเข้ามาในชีวิต 🌈 มีรอยยิ้มและความสดใสในทุกๆวัน 🌷😊
-        </p>
+      <div class="scratch-container border-2 border-pink-200/60 bg-gradient-to-br from-pink-50 via-rose-50 to-amber-50 px-5 py-6 min-h-[280px] flex flex-col items-center justify-center">
+        <div class="text-3xl mb-3">🎂💖</div>
+        <div class="text-[13px] sm:text-sm font-medium text-slate-800 leading-relaxed space-y-2.5 text-center">
+          <p class="font-bold text-pink-600 text-sm sm:text-base">สุขสันต์วันเกิดนะครับน้องปูน 🎂✨</p>
+          <p>ขอให้ปีที่ 28 ของหนูมีแต่ความสุข มีแต่เรื่องดีๆ เข้ามาในชีวิต และมีรอยยิ้มที่สดใสในทุกๆ วัน 🌷😊</p>
+          <p>รู้ว่าทั้งสอนหนังสือแล้วก็เรียนไปด้วยคงเหนื่อยไม่น้อยเลย เก่งมากๆ แล้วนะ 💛</p>
+          <p>ขอให้การสอนราบรื่น นักเรียนน่ารัก ส่วนเรื่องเรียนก็ขอให้ผ่านฉลุยทุกวิชา จบไวๆ สมหวังทุกอย่างเลยน้าา 📚🎓</p>
+          <p class="font-semibold text-rose-600">ดูแลสุขภาพ พักผ่อนเยอะๆ ด้วยนะ พี่คอยเป็นกำลังใจให้หนูอยู่ตรงนี้เสมอเลย 🤍</p>
+        </div>
         <canvas id="scratch-canvas"></canvas>
       </div>
 
@@ -996,10 +1000,10 @@
         scratchCanvas.style.opacity = "0";
         scratchCanvas.style.pointerEvents = "none";
         playChime(783.99, 0.45, 0.08);
-        // Wait 3 seconds for reading before showing the lantern button
+        // Wait 7 seconds for reading before showing the lantern button
         setTimeout(() => {
           btnToLantern.classList.remove("hidden");
-        }, 3000);
+        }, 7000);
       }
     }
 
