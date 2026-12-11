@@ -360,7 +360,7 @@
        INTERLUDE: MUSIC + ANIMATED MILESTONE COUNTER BEFORE CAKE
   ========================================================= -->
   <section id="stage-interlude" class="stage stage-hidden z-20 w-full max-w-sm text-center">
-    <div class="night-glass rounded-3xl p-6">
+    <div class="night-glass rounded-3xl p-7">
       <div class="music-note-float text-3xl mb-2">🔊🎶</div>
 
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-300/30 text-pink-200 text-[11px] font-medium mb-5">
@@ -369,25 +369,19 @@
         <span>✨</span>
       </div>
 
-      <!-- Animated Rolling Counters -->
-      <div class="grid grid-cols-3 gap-2.5 mb-5">
-        <div class="rounded-2xl bg-white/10 border border-white/15 py-3.5 px-2">
-          <div id="count-years" class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 to-pink-300 tabular-nums">0</div>
-          <div class="text-[11px] text-indigo-200/85 mt-1">ปี 🎂</div>
+      <!-- Clean Hero Counter: 28 ปี (= 10,227 วัน) -->
+      <div class="flex flex-col items-center justify-center">
+        <div class="flex items-baseline justify-center gap-2">
+          <span id="count-years" class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-pink-200 to-rose-300 tabular-nums leading-none">0</span>
+          <span class="text-xl font-semibold text-pink-200">ปี 🎂</span>
         </div>
-        <div class="rounded-2xl bg-white/10 border border-white/15 py-3.5 px-2">
-          <div id="count-days" class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-pink-200 to-rose-300 tabular-nums">0</div>
-          <div class="text-[11px] text-indigo-200/85 mt-1">วัน ☀️</div>
-        </div>
-        <div class="rounded-2xl bg-white/10 border border-white/15 py-3.5 px-2">
-          <div id="count-hours" class="text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-violet-200 to-amber-200 tabular-nums">0</div>
-          <div class="text-[11px] text-indigo-200/85 mt-1">ชั่วโมง ⏰</div>
+
+        <div class="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm text-amber-100/95 tabular-nums">
+          <span class="text-pink-300">=</span>
+          <span id="count-days" class="font-semibold">0</span>
+          <span>วัน ✨</span>
         </div>
       </div>
-
-      <p id="milestone-caption" class="text-xs sm:text-sm text-pink-100/95 leading-relaxed opacity-0 transition-opacity duration-700">
-        ขอบคุณที่เกิดมาเป็นความสดใสของโลกใบนี้นะครับ 🌍💖
-      </p>
     </div>
   </section>
 
@@ -840,15 +834,12 @@
     const archwayBtn = document.getElementById("archway-btn");
     const countYearsEl = document.getElementById("count-years");
     const countDaysEl = document.getElementById("count-days");
-    const countHoursEl = document.getElementById("count-hours");
-    const milestoneCaption = document.getElementById("milestone-caption");
     let enteredArch = false;
 
-    function runMilestoneCounter(durationMs = 2800) {
+    function runMilestoneCounter(durationMs = 2500) {
       const startTime = performance.now();
       const targetYears = 28;
       const targetDays = 10227;
-      const targetHours = 245448;
 
       function tick(now) {
         const progress = Math.min((now - startTime) / durationMs, 1);
@@ -856,12 +847,10 @@
 
         countYearsEl.textContent = Math.round(targetYears * eased).toLocaleString("en-US");
         countDaysEl.textContent = Math.round(targetDays * eased).toLocaleString("en-US");
-        countHoursEl.textContent = Math.round(targetHours * eased).toLocaleString("en-US");
 
         if (progress < 1) {
           requestAnimationFrame(tick);
         } else {
-          milestoneCaption.style.opacity = "1";
           spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.3);
           spawnFirework(window.innerWidth * 0.7, window.innerHeight * 0.32);
         }
@@ -877,10 +866,10 @@
       switchStage(stage1, stageInterlude);
 
       // Animate rolling numbers while song plays, then smoothly reveal cake
-      setTimeout(() => runMilestoneCounter(2800), 250);
+      setTimeout(() => runMilestoneCounter(2500), 250);
       setTimeout(() => {
         switchStage(stageInterlude, stage2);
-      }, 5400);
+      }, 4200);
     });
 
     // =========================================================
@@ -1006,8 +995,11 @@
         scratchCleared = true;
         scratchCanvas.style.opacity = "0";
         scratchCanvas.style.pointerEvents = "none";
-        btnToLantern.classList.remove("hidden");
         playChime(783.99, 0.45, 0.08);
+        // Wait 3 seconds for reading before showing the lantern button
+        setTimeout(() => {
+          btnToLantern.classList.remove("hidden");
+        }, 3000);
       }
     }
 
