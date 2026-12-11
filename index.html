@@ -64,18 +64,18 @@
       z-index: 30;
     }
 
-    /* Main Lantern (Center Screen - Prominent) */
+    /* Main Lantern (Center Screen - Prominent & Large) */
     .wish-lantern-main {
       position: absolute;
-      bottom: -150px;
+      bottom: -210px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       z-index: 35;
-      animation: lanternMainFloat 9.5s ease-in-out forwards;
-      filter: drop-shadow(0 0 26px rgba(251, 191, 36, 0.85));
+      animation: lanternMainFloat 10s ease-in-out forwards;
+      filter: drop-shadow(0 0 34px rgba(251, 191, 36, 0.9));
     }
 
     @keyframes lanternMainFloat {
@@ -1091,20 +1091,24 @@
     let lanternLaunched = false;
 
     function spawnCompanionLanterns() {
-      // Soft, smaller lanterns on left & right so main center lantern stays the star
-      const positions = [10, 22, 78, 88, 16, 82, 30, 70];
+      // Rich starry sky full of soft, smaller lanterns so her big center lantern stays the star
+      const positions = [
+        6, 15, 24, 34, 66, 76, 85, 93,
+        10, 20, 30, 70, 80, 90,
+        5, 18, 28, 40, 60, 72, 83, 94, 13, 87
+      ];
       positions.forEach((leftPct, i) => {
         setTimeout(() => {
           const bg = document.createElement("div");
           bg.className = "wish-lantern-bg";
-          bg.style.left = `${leftPct}%`;
-          const dur = 8.5 + Math.random() * 3.5;
+          bg.style.left = `${leftPct + (Math.random() * 4 - 2)}%`;
+          const dur = 8 + Math.random() * 4.5;
           bg.style.animationDuration = `${dur}s`;
-          const size = 28 + Math.round(Math.random() * 12);
+          const size = 22 + Math.round(Math.random() * 20);
 
           bg.innerHTML = `
             <svg width="${size}" height="${Math.round(size * 1.25)}" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgBg)" opacity="0.85"/>
+              <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgBg)" opacity="0.82"/>
               <circle cx="23" cy="44" r="3" fill="#FEF08A" opacity="0.9"/>
               <defs>
                 <linearGradient id="lgBg" x1="23" y1="6" x2="23" y2="48" gradientUnits="userSpaceOnUse">
@@ -1116,7 +1120,7 @@
           `;
           lanternLayer.appendChild(bg);
           setTimeout(() => bg.remove(), dur * 1000 + 300);
-        }, 400 + i * 550);
+        }, 180 + i * 260);
       });
     }
 
@@ -1131,15 +1135,15 @@
       lanternCard.style.opacity = "0";
       lanternCard.style.pointerEvents = "none";
 
-      // Launch main prominent lantern in center
+      // Launch large prominent main lantern in center
       const mainLantern = document.createElement("div");
       mainLantern.className = "wish-lantern-main";
       mainLantern.innerHTML = `
-        <div class="px-4 py-1.5 mb-2.5 rounded-full bg-amber-100/95 text-slate-900 text-sm font-semibold shadow-xl max-w-[270px] text-center break-words">${label.replace(/</g, "&lt;")}</div>
-        <svg width="72" height="90" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="px-5 py-2 mb-3 rounded-full bg-amber-100/95 text-slate-900 text-sm sm:text-base font-semibold shadow-2xl max-w-[290px] text-center break-words">${label.replace(/</g, "&lt;")}</div>
+        <svg width="116" height="145" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgMain)" stroke="#FEF08A" stroke-width="1.6"/>
           <ellipse cx="23" cy="46" rx="9.5" ry="3.2" fill="#FEF08A" opacity="0.95"/>
-          <circle cx="23" cy="44" r="4.2" fill="#FFFFFF"/>
+          <circle cx="23" cy="44" r="4.5" fill="#FFFFFF"/>
           <defs>
             <linearGradient id="lgMain" x1="23" y1="6" x2="23" y2="48" gradientUnits="userSpaceOnUse">
               <stop stop-color="#F97316"/>
