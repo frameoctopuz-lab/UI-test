@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>วันนี้เป็นวันอะไรเอ่ยย ✨🎁</title>
-  <meta name="description" content="พี่เตรียมอะไรเล็กๆน้อยๆไว้ให้หนูด้วย หนูลองกดเปิดดูนะ 💛" />
+  <title>12 ธันวาคม 2026 🎂✨</title>
+  <meta name="description" content="Happy Birthday นะครับคุณครู 💛" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
 
   <!-- Open Graph / Social Link Preview (Instagram DM, LINE, Facebook) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://frameoctopuz-lab.github.io/UI-test/" />
-  <meta property="og:title" content="วันนี้เป็นวันอะไรเอ่ยย ✨🎁" />
-  <meta property="og:description" content="พี่เตรียมอะไรเล็กๆน้อยๆไว้ให้หนูด้วย หนูลองกดเปิดดูนะ 💛" />
+  <meta property="og:title" content="12 ธันวาคม 2026 🎂✨" />
+  <meta property="og:description" content="Happy Birthday นะครับคุณครู 💛" />
   <meta property="og:image" content="https://frameoctopuz-lab.github.io/UI-test/og-preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="วันนี้เป็นวันอะไรเอ่ยย ✨🎁" />
-  <meta name="twitter:description" content="พี่เตรียมอะไรเล็กๆน้อยๆไว้ให้หนูด้วย หนูลองกดเปิดดูนะ 💛" />
+  <meta name="twitter:title" content="12 ธันวาคม 2026 🎂✨" />
+  <meta name="twitter:description" content="Happy Birthday นะครับคุณครู 💛" />
   <meta name="twitter:image" content="https://frameoctopuz-lab.github.io/UI-test/og-preview.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -451,6 +452,34 @@
       0% { left: -75%; }
       55%, 100% { left: 135%; }
     }
+
+    /* Inviting Pulse Glow for Lv. 28 Unlocked Button */
+    .btn-unlock-glow {
+      position: relative;
+      overflow: hidden;
+      animation: unlockPulse 2s ease-in-out infinite;
+    }
+    @keyframes unlockPulse {
+      0%, 100% {
+        box-shadow: 0 8px 26px rgba(251, 191, 36, 0.42), 0 0 0 0 rgba(244, 114, 182, 0.52);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 12px 34px rgba(244, 114, 182, 0.6), 0 0 0 10px rgba(244, 114, 182, 0);
+        transform: scale(1.045);
+      }
+    }
+    .btn-unlock-glow::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 2.3s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="relative flex flex-col items-center justify-center px-4 py-6">
@@ -487,11 +516,12 @@
         </div>
       </div>
 
-      <h1 class="text-xl sm:text-2xl font-bold text-white mb-1 leading-snug">
-        วันสำคัญของน้องปูนรึเปล่าน้าา 🤔✨
+      <h1 class="text-base sm:text-lg font-bold text-white mb-1.5 leading-relaxed">
+        วันนี้เป็นวันพิเศษของหนู 🎂💖<br />
+        พี่ทำอะไรเล็กๆน้อยๆมาให้หนูด้วย 💝✨
       </h1>
       <p class="text-sm text-pink-200/95 mb-2 leading-relaxed">
-        ไหนลองเข้าไปดูซิ 🎁💛
+        ลองกดเข้าไปดูน้าา 🎁💛
       </p>
 
       <!-- Cozy Festive Christmas Birthday Walkway Entrance -->
@@ -887,16 +917,24 @@
             alt="การ์ตูนน้องปูน"
             class="poon-avatar-img w-24 h-24"
           />
-          <span class="poon-avatar-badge" aria-hidden="true">🎶</span>
+          <span class="poon-avatar-badge" aria-hidden="true">🌟</span>
         </div>
       </div>
 
-      <!-- Clean Hero Counter: 28 ปี -->
+      <!-- Clean Hero Counter: Lv. 0 -> 28 + Interactive Unlocked🎂 Button -->
       <div class="flex flex-col items-center justify-center py-2">
-        <div class="flex items-baseline justify-center gap-2.5">
+        <div class="flex items-baseline justify-center gap-2">
+          <span class="text-2xl sm:text-3xl font-bold text-amber-200/95">Lv.</span>
           <span id="count-years" class="text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-pink-200 to-rose-300 tabular-nums leading-none">0</span>
-          <span class="text-2xl font-semibold text-pink-200">ปี 🎂</span>
         </div>
+        <button
+          id="level-unlocked"
+          type="button"
+          disabled
+          class="btn-touch mt-6 inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-pink-400 to-rose-400 text-slate-900 font-bold text-base sm:text-lg tracking-wide opacity-0 scale-75 pointer-events-none transition-all duration-500 active:scale-95"
+        >
+          Unlocked🎂
+        </button>
       </div>
     </div>
   </section>
@@ -1007,9 +1045,12 @@
           </svg>
         </div>
 
-        <div id="candle-status" class="text-xs font-medium text-amber-200 mb-3">
+        <div id="candle-status" class="text-xs font-medium text-amber-200 mb-1">
           เหลือเทียนอีก <span id="candles-left">3</span> เล่ม 🕯️
         </div>
+        <p id="candle-hint" class="text-xs text-indigo-200/80 mb-3">
+          แตะที่เทียนทีละเล่มนะครับ
+        </p>
 
         <button
           id="btn-to-scratch"
@@ -1028,13 +1069,15 @@
   <section id="stage-3" class="stage stage-hidden z-20 w-full max-w-sm text-center">
     <div class="night-glass rounded-3xl p-6">
       <div class="scratch-container border-2 border-pink-200/60 bg-gradient-to-br from-pink-50 via-rose-50 to-amber-50 px-5 py-6 min-h-[280px] flex flex-col items-center justify-center">
-        <div class="text-3xl mb-3">🎂💖</div>
-        <div class="text-[13px] sm:text-sm font-medium text-slate-800 leading-relaxed space-y-2.5 text-center">
-          <p class="font-bold text-pink-600 text-sm sm:text-base">สุขสันต์วันเกิดนะครับน้องปูน 🎂✨</p>
-          <p>ขอให้ปีที่ 28 ของหนูมีแต่ความสุข มีแต่เรื่องดีๆ เข้ามาในชีวิต และมีรอยยิ้มที่สดใสในทุกๆ วัน 🌷😊</p>
-          <p>รู้ว่าทั้งสอนหนังสือแล้วก็เรียนไปด้วยคงเหนื่อยไม่น้อยเลย เก่งมากๆ แล้วนะ 💛</p>
-          <p>ขอให้การสอนราบรื่น นักเรียนน่ารัก ส่วนเรื่องเรียนก็ขอให้ผ่านฉลุยทุกวิชา จบไวๆ สมหวังทุกอย่างเลยน้าา 📚🎓</p>
-          <p class="font-semibold text-rose-600">ดูแลสุขภาพ พักผ่อนเยอะๆ ด้วยนะ พี่คอยเป็นกำลังใจให้หนูอยู่ตรงนี้เสมอเลย 🤍</p>
+        <div id="scratch-message" class="opacity-0 flex flex-col items-center justify-center">
+          <div class="text-3xl mb-3">🎂💖</div>
+          <div class="text-[13px] sm:text-sm font-medium text-slate-800 leading-relaxed space-y-2.5 text-center">
+            <p class="font-bold text-pink-600 text-sm sm:text-base">สุขสันต์วันเกิดนะครับน้องปูน 🎂✨</p>
+            <p>ขอให้ปีที่ 28 ของหนูมีแต่ความสุข มีแต่เรื่องดีๆ เข้ามาในชีวิต และมีรอยยิ้มที่สดใสในทุกๆ วัน 🌷😊</p>
+            <p>รู้ว่าทั้งสอนหนังสือแล้วก็เรียนไปด้วยคงเหนื่อยไม่น้อยเลย เก่งมากๆ แล้วนะ 💛</p>
+            <p>ขอให้การสอนราบรื่น นักเรียนน่ารัก ส่วนเรื่องเรียนก็ขอให้ผ่านฉลุยทุกวิชา จบไวๆ สมหวังทุกอย่างเลยน้าา 📚🎓</p>
+            <p class="font-semibold text-rose-600">ดูแลสุขภาพ พักผ่อนเยอะๆ ด้วยนะ พี่คอยเป็นกำลังใจให้หนูอยู่ตรงนี้เสมอเลย 🤍</p>
+          </div>
         </div>
         <canvas id="scratch-canvas"></canvas>
       </div>
@@ -1072,13 +1115,13 @@
       </p>
 
       <div class="space-y-3">
-        <input
+        <textarea
           id="wish-input"
-          type="text"
-          maxlength="50"
+          rows="2"
+          maxlength="150"
           placeholder="พิมพ์คำอธิษฐานตรงนี้... 💭✨"
-          class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-indigo-200/50 text-sm text-center focus:outline-none focus:border-amber-300/80"
-        />
+          class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-indigo-200/50 text-sm text-center focus:outline-none focus:border-amber-300/80 resize-none leading-relaxed"
+        ></textarea>
 
         <button
           id="btn-launch-lantern"
@@ -1886,9 +1929,11 @@
     // =========================================================
     const archwayBtn = document.getElementById("archway-btn");
     const countYearsEl = document.getElementById("count-years");
+    const levelUnlockedBtn = document.getElementById("level-unlocked");
     let enteredArch = false;
+    let enteredCake = false;
 
-    function runMilestoneCounter(durationMs = 2500) {
+    function runMilestoneCounter(durationMs = 2400) {
       const startTime = performance.now();
       const targetYears = 28;
 
@@ -1901,6 +1946,12 @@
         if (progress < 1) {
           requestAnimationFrame(tick);
         } else {
+          if (levelUnlockedBtn) {
+            levelUnlockedBtn.disabled = false;
+            levelUnlockedBtn.classList.remove("opacity-0", "scale-75", "pointer-events-none");
+            levelUnlockedBtn.classList.add("opacity-100", "scale-100", "cursor-pointer", "btn-unlock-glow");
+          }
+          playRomanticArpeggio([523.25, 659.25, 783.99, 1046.50], 0.06, 0.045);
           spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.3);
           spawnFirework(window.innerWidth * 0.7, window.innerHeight * 0.32);
         }
@@ -1919,12 +1970,18 @@
       // Let the golden palace double-gates swing open before entering Stage Interlude
       setTimeout(() => {
         switchStage(stage1, stageInterlude);
-        setTimeout(() => runMilestoneCounter(2500), 220);
-        setTimeout(() => {
-          switchStage(stageInterlude, stage2);
-        }, 4100);
+        setTimeout(() => runMilestoneCounter(2400), 220);
       }, 480);
     });
+
+    if (levelUnlockedBtn) {
+      levelUnlockedBtn.addEventListener("click", () => {
+        if (enteredCake || levelUnlockedBtn.disabled) return;
+        enteredCake = true;
+        playRomanticArpeggio([523.25, 659.25, 783.99, 1046.50], 0.055, 0.045);
+        switchStage(stageInterlude, stage2);
+      });
+    }
 
     // =========================================================
     //  5. STAGE 2: BLOW CANDLES ONE BY ONE
@@ -1934,13 +1991,14 @@
     const cakeSubtitle = document.getElementById("cake-subtitle");
     const cakeGlow = document.getElementById("cake-glow");
     const candleStatus = document.getElementById("candle-status");
+    const candleHint = document.getElementById("candle-hint");
     const btnToScratch = document.getElementById("btn-to-scratch");
     const cakePoonWrap = document.getElementById("cake-poon-wrap");
     const cakePoonImg = document.getElementById("cake-poon-img");
     const cakePoonBadge = document.getElementById("cake-poon-badge");
 
     let candlesOut = [false, false, false];
-    const CANDLE_WISHES = ["✨ ขอให้สมหวังนะ!", "💖 ขอให้ยิ้มเยอะๆ!", "🎉 สุขสันต์วันเกิดน้องปูน!"];
+    const CANDLE_WISHES = ["✨ ขอให้สดใสในทุกๆวัน!", "😊 ขอให้ยิ้มเยอะๆ!", "🥰 ขอให้น่ารักแบบนี้ตลอดๆเลย!"];
     const CANDLE_CHIME_NOTES = [523.25, 659.25, 698.46]; // C5, E5, F5 (F Major romantic notes)
 
     function extinguishCandle(idx, x, y) {
@@ -1975,7 +2033,8 @@
         cakeTitle.textContent = "Happy Birthday ครับ น้องปูนนน! 🎉🎂";
         cakeSubtitle.textContent = "ขอให้คำอธิษฐานของน้องปูนเป็นจริงทุกข้อเลยยยย ✨💖";
         cakeSubtitle.classList.remove("hidden");
-        candleStatus.textContent = "เย้! เป่าเทียนครบแล้ว 🎂💖";
+        candleStatus.textContent = "เย้! เป่าเทียนครบแล้ว เก่งมากก 👏💖";
+        if (candleHint) candleHint.classList.add("hidden");
         btnToScratch.classList.remove("hidden");
         launchCelebrationFireworks();
       }
@@ -1989,38 +2048,42 @@
     btnToScratch.addEventListener("click", () => {
       // Transition to soft romantic ambient background underscore on page change!
       transitionToRomanticUnderscore();
+      // Switch to stage 3 and synchronously paint scratch cover before the first frame paints
       switchStage(stage2, stage3);
-      setTimeout(initScratchCard, 120);
+      initScratchCard();
     });
 
     // =========================================================
     //  6. STAGE 3: SCRATCH CARD -> BUTTON TO LANTERN
     // =========================================================
     const scratchCanvas = document.getElementById("scratch-canvas");
+    const scratchMessage = document.getElementById("scratch-message");
     const btnToLantern = document.getElementById("btn-to-lantern");
     let scratchReady = false;
     let isDrawing = false;
     let scratchCleared = false;
 
     function initScratchCard() {
-      const rect = scratchCanvas.parentElement.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      scratchCanvas.width = rect.width;
-      scratchCanvas.height = rect.height;
+      const parent = scratchCanvas.parentElement;
+      const width = parent.clientWidth;
+      const height = parent.clientHeight;
+      if (!width || !height) return;
+      scratchCanvas.width = width;
+      scratchCanvas.height = height;
       const ctx = scratchCanvas.getContext("2d");
 
-      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      const grad = ctx.createLinearGradient(0, 0, width, height);
       grad.addColorStop(0, "#f472b6");
       grad.addColorStop(0.5, "#fb7185");
       grad.addColorStop(1, "#f59e0b");
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, rect.width, rect.height);
+      ctx.fillRect(0, 0, width, height);
 
       ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
       for (let i = 0; i < 24; i++) {
         ctx.beginPath();
-        ctx.arc(Math.random() * rect.width, Math.random() * rect.height, Math.random() * 2.5 + 1, 0, Math.PI * 2);
+        ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 2.5 + 1, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -2028,10 +2091,11 @@
       ctx.font = "600 16px Prompt, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("ค่อยๆขูดน้าา ✨💛", rect.width / 2, rect.height / 2);
+      ctx.fillText("ค่อยๆขูดน้าา ✨💛", width / 2, height / 2);
 
       scratchCanvas.style.opacity = "1";
       scratchCanvas.style.pointerEvents = "auto";
+      if (scratchMessage) scratchMessage.classList.remove("opacity-0");
       scratchCleared = false;
       scratchReady = true;
       btnToLantern.classList.add("hidden");
@@ -2040,8 +2104,10 @@
     function scratchAt(clientX, clientY) {
       if (!scratchReady || scratchCleared) return;
       const rect = scratchCanvas.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
+      const scaleX = scratchCanvas.width / rect.width;
+      const scaleY = scratchCanvas.height / rect.height;
+      const x = (clientX - rect.left) * scaleX;
+      const y = (clientY - rect.top) * scaleY;
       const ctx = scratchCanvas.getContext("2d");
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
@@ -2062,7 +2128,7 @@
         if (pixels[i] === 0) transparent++;
       }
       const ratio = transparent / (pixels.length / (4 * step));
-      if (ratio > 0.38) {
+      if (ratio > 0.60) {
         scratchCleared = true;
         scratchCanvas.style.opacity = "0";
         scratchCanvas.style.pointerEvents = "none";
@@ -2136,7 +2202,7 @@
       if (lanternLaunched) return;
       lanternLaunched = true;
 
-      const label = (wishInput.value || "").trim() || "ขอให้น้องปูนมีความสุขมากๆ น้า ✨";
+      const label = (wishInput.value || "").trim() || "ขอให้น้องปูนมีความสุขมากๆน้าาา ✨";
       wishInput.blur();
 
       // Fade out the input card so the sky & lantern shine cleanly
@@ -2147,7 +2213,7 @@
       const mainLantern = document.createElement("div");
       mainLantern.className = "wish-lantern-main";
       mainLantern.innerHTML = `
-        <div class="px-5 py-2 mb-3 rounded-full bg-amber-100/95 text-slate-900 text-sm sm:text-base font-semibold shadow-2xl max-w-[290px] text-center break-words">${label.replace(/</g, "&lt;")}</div>
+        <div class="px-5 py-2.5 mb-3 rounded-2xl bg-amber-100/95 text-slate-900 text-sm sm:text-base font-semibold leading-snug shadow-2xl w-max max-w-[290px] text-center break-words">${label.replace(/</g, "&lt;")}</div>
         <svg width="116" height="145" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M10 14 C10 6, 36 6, 36 14 L40 38 C40 44, 34 48, 23 48 C12 48, 6 44, 6 38 Z" fill="url(#lgMain)" stroke="#FEF08A" stroke-width="1.6"/>
           <ellipse cx="23" cy="46" rx="9.5" ry="3.2" fill="#FEF08A" opacity="0.95"/>
@@ -2177,7 +2243,10 @@
 
     btnLaunchLantern.addEventListener("click", launchSingleLantern);
     wishInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") launchSingleLantern();
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        launchSingleLantern();
+      }
     });
 
     // =========================================================
